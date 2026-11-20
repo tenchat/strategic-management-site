@@ -1,0 +1,48 @@
+% Shared preamble (from latex-review-materials skill, format-rules §15). Use: \input{preamble} before \begin{document}
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,CJKbookmarks=true]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.3cm,right=2.3cm,top=2.4cm,bottom=2.4cm}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,decorations.pathreplacing,patterns,backgrounds}
+\usepackage{array,multirow,booktabs}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\setlength{\headheight}{14.5pt}
+\definecolor{boxorange}{RGB}{255,165,0}
+\definecolor{bgorange}{RGB}{255,245,230}
+\definecolor{boxblue}{RGB}{0,102,204}
+\definecolor{bgblue}{RGB}{230,242,255}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{bggreen}{RGB}{230,255,230}
+\definecolor{boxred}{RGB}{204,0,0}
+\definecolor{bgred}{RGB}{255,230,230}
+\definecolor{boxpurple}{RGB}{128,0,128}
+\definecolor{bgpurple}{RGB}{245,230,255}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{bggray}{RGB}{245,245,245}
+\definecolor{noteyellow}{RGB}{255,255,220}
+\newtcolorbox{keybox}[1][]{colback=bgorange,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{defbox}[1][]{colback=bgblue,colframe=boxblue,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{warnbox}[1][]{colback=bgred,colframe=boxred,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{formulabox}[1][]{colback=bggray,colframe=boxgray,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{infobox}[1][]{colback=bgpurple,colframe=boxpurple,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newtcolorbox{notebox}[1][]{colback=noteyellow,colframe=boxorange,fonttitle=\bfseries,title=#1,breakable,enhanced,before skip=8pt,after skip=8pt}
+\newcommand{\core}[1]{\textbf{\textcolor{boxred}{[核心] #1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{boxorange}{[重点] #1}}}
+\newcommand{\nb}[1]{\textbf{\textcolor{boxblue}{[注意] #1}}}
+\newcommand{\correct}{\textbf{\textcolor{boxgreen}{[对]}}}
+\newcommand{\incorrect}{\textbf{\textcolor{boxred}{[错]}}}
+\newcommand{\exam}[1]{\textbf{\textcolor{boxpurple}{[考点] #1}}}
+\newcommand{\tip}[1]{\textcolor{boxgreen}{[提示] #1}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Strategic Management Review}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}

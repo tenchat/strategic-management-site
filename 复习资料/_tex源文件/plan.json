@@ -1,0 +1,17 @@
+{
+ "course": "战略管理",
+ "exam_date": "2026-12-05",
+ "hours_per_day": 3,
+ "target_score": 85,
+ "topics": [
+  {"name":"业务战略：低成本定位/差异化/聚焦","weight":5,"level":"red","type":"concept","materials":"知识点汇总 业务战略；章节练习 业务战略章；模拟卷B论述"},
+  {"name":"公司层战略：多元化与纵向一体化","weight":4,"level":"yellow","type":"concept","materials":"知识点汇总 多元化/纵向一体化；模拟卷B"},
+  {"name":"第1章 导论（战略层次与过程）","weight":4,"level":"yellow","type":"concept","materials":"知识点汇总 第1章；模拟卷A"},
+  {"name":"第2章 外部环境（PEST/五力/生命周期）","weight":4,"level":"yellow","type":"concept","materials":"知识点汇总 第2章；模拟卷A案例"},
+  {"name":"第3章 内部环境（资源能力/价值链/VRIO）","weight":4,"level":"yellow","type":"concept","materials":"知识点汇总 第3章；模拟卷A"},
+  {"name":"国际化战略","weight":3,"level":"yellow","type":"concept","materials":"知识点汇总 国际化；模拟卷C"},
+  {"name":"第8章 战略推进方式（并购/联盟）","weight":3,"level":"green","type":"concept","materials":"知识点汇总 推进方式；模拟卷C案例"},
+  {"name":"案例卡（五个案例）与答题模板","weight":3,"level":"green","type":"concept","materials":"知识点汇总 案例卡；三套模拟卷案例题"}
+ ],
+ "fixed_events": []
+}

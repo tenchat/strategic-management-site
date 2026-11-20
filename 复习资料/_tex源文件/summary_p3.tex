@@ -1,0 +1,524 @@
+% ============================================================
+% summary_p3.tex  知识点汇总 第三部分（片段文件，由主文件 \input）
+% 内容：国际化战略 / 第8章 战略的推进方式 / 五个案例卡 / 易混概念与答题模板 / 术语对照
+% ============================================================
+
+\newcommand{\figCaption}[1]{\par\vspace{2pt}\centerline{\small\textbf{#1}}\par\vspace{4pt}}
+
+% ---------- 图1：国际化战略矩阵 ----------
+\newcommand{\figIntlMatrix}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \draw[->,thick] (0,0)--(8.6,0) node[right,font=\scriptsize]{全球整合压力};
+  \draw[->,thick] (0,0)--(0,6.2) node[above,font=\scriptsize]{地方响应压力};
+  \draw[boxgray,dashed] (4.2,0)--(4.2,6);
+  \draw[boxgray,dashed] (0,3.0)--(8.4,3.0);
+  \node[font=\scriptsize] at (2.1,-0.35) {低};
+  \node[font=\scriptsize] at (6.3,-0.35) {高};
+  \node[font=\scriptsize] at (-0.35,1.5) {低};
+  \node[font=\scriptsize] at (-0.35,4.5) {高};
+  \node[draw=boxorange,fill=bgorange,rounded corners,text width=3.4cm,align=center,font=\small] at (2.1,4.5)
+        {\textbf{多国化战略}\\分权管理\\雀巢};
+  \node[draw=boxblue,fill=bgblue,rounded corners,text width=3.4cm,align=center,font=\small] at (6.3,1.5)
+        {\textbf{全球化战略}\\集权管理\\微软};
+  \node[draw=boxgreen,fill=bggreen,rounded corners,text width=3.4cm,align=center,font=\small] at (6.3,4.5)
+        {\textbf{跨国化战略}\\兼顾效率与响应\\宝洁};
+  \node[draw=boxgray,fill=bggray,rounded corners,text width=3.4cm,align=center,font=\small] at (2.1,1.5)
+        {教材未展开\\（两项压力皆低）};
+\end{tikzpicture}
+\end{center}
+\figCaption{图1\quad 公司层国际化战略矩阵：全球整合与地方响应}}
+
+% ---------- 图2：进入模式 投入-控制 ----------
+\newcommand{\figEntryModes}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \draw[->,thick] (0,0)--(10.6,0) node[right,font=\scriptsize]{资源投入、风险与控制程度};
+  \node[draw=boxgreen,fill=bggreen,rounded corners,minimum width=1.8cm,minimum height=1.0cm,font=\small,align=center] (a) at (1.0,1.2) {出口};
+  \node[draw=boxblue,fill=bgblue,rounded corners,minimum width=1.8cm,minimum height=1.0cm,font=\small,align=center] (b) at (3.1,1.2) {许可\\特许};
+  \node[draw=boxorange,fill=bgorange,rounded corners,minimum width=1.8cm,minimum height=1.0cm,font=\small,align=center] (c) at (5.2,1.2) {战略\\联盟};
+  \node[draw=boxpurple,fill=bgpurple,rounded corners,minimum width=1.8cm,minimum height=1.0cm,font=\small,align=center] (d) at (7.3,1.2) {跨国\\并购};
+  \node[draw=boxred,fill=bgred,rounded corners,minimum width=1.8cm,minimum height=1.0cm,font=\small,align=center] (e) at (9.4,1.2) {全资\\子公司};
+  \draw[->] (a)--(b); \draw[->] (b)--(c); \draw[->] (c)--(d); \draw[->] (d)--(e);
+  \node[font=\scriptsize,align=center] at (1.0,2.3) {投入低\\风险低\\控制低};
+  \node[font=\scriptsize,align=center] at (3.1,2.3) {投入低\\风险低\\控制低};
+  \node[font=\scriptsize,align=center] at (5.2,2.3) {投入中\\风险中\\控制中};
+  \node[font=\scriptsize,align=center] at (7.3,2.3) {投入高\\风险高\\控制高};
+  \node[font=\scriptsize,align=center] at (9.4,2.3) {投入高\\风险高\\控制高};
+  \node[font=\scriptsize,align=center,text width=1.9cm] at (1.0,-0.9) {起点；灵活};
+  \node[font=\scriptsize,align=center,text width=1.9cm] at (3.1,-0.9) {无形资产授权};
+  \node[font=\scriptsize,align=center,text width=1.9cm] at (5.2,-0.9) {借力本地伙伴};
+  \node[font=\scriptsize,align=center,text width=1.9cm] at (7.3,-0.9) {快速获取渠道};
+  \node[font=\scriptsize,align=center,text width=1.9cm] at (9.4,-0.9) {绿地投资；周期长};
+\end{tikzpicture}
+\end{center}
+\figCaption{图2\quad 国际化五种进入模式：投入、风险、控制逐级递增}}
+
+% ---------- 图3：并购流程 ----------
+\newcommand{\figMAFlow}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  st/.style={draw=boxblue,fill=bgblue,rounded corners,minimum width=2.3cm,minimum height=1.1cm,align=center,font=\small}]
+  \node[st] (s1) at (0,0) {明确并购\\战略意图};
+  \node[st] (s2) at (3.0,0) {选择评价\\目标企业};
+  \node[st] (s3) at (6.0,0) {争取友好\\谈判与定价};
+  \node[st,fill=bgorange,draw=boxorange] (s4) at (9.0,0) {支付方式\\与融资};
+  \node[st,fill=bggreen,draw=boxgreen] (s5) at (9.0,-2.3) {整合：文化\\人员、业务};
+  \node[st,fill=bggreen,draw=boxgreen] (s6) at (6.0,-2.3) {留缓冲期\\沟通互信};
+  \node[st,fill=bgpurple,draw=boxpurple] (s7) at (3.0,-2.3) {协同效应\\评估};
+  \node[st,fill=bgred,draw=boxred] (s8) at (0,-2.3) {价值=协同\\效应$-$溢价};
+  \draw[->,thick] (s1)--(s2); \draw[->,thick] (s2)--(s3); \draw[->,thick] (s3)--(s4);
+  \draw[->,thick] (s4)--(s5); \draw[->,thick] (s5)--(s6); \draw[->,thick] (s6)--(s7); \draw[->,thick] (s7)--(s8);
+  \node[font=\scriptsize,text=boxgray] at (4.5,1.0) {整合应始于并购调查阶段，而非宣布之后};
+\end{tikzpicture}
+\end{center}
+\figCaption{图3\quad 并购全过程与有效并购要点（依教材策略归纳，以教材为准）}}
+
+% ---------- 图4：联盟光谱 ----------
+\newcommand{\figAllianceSpectrum}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \fill[left color=bggreen,right color=bgred] (0,0) rectangle (10.6,0.55);
+  \draw[boxgray] (0,0) rectangle (10.6,0.55);
+  \node[font=\scriptsize] at (1.0,0.28) {联结松散};
+  \node[font=\scriptsize] at (9.6,0.28) {联结紧密};
+  \node[draw=boxgreen,fill=white,rounded corners,text width=2.5cm,align=center,font=\small] at (1.4,1.9) {\textbf{非产权联盟}\\（契约式）\\外购、特许、合作开发};
+  \node[draw=boxorange,fill=white,rounded corners,text width=2.5cm,align=center,font=\small] at (4.6,1.9) {\textbf{交叉持股}\\相互持股\\长期资本联结};
+  \node[draw=boxblue,fill=white,rounded corners,text width=2.5cm,align=center,font=\small] at (7.6,1.9) {\textbf{合资企业}\\对等出资\\独立法人实体};
+  \node[draw=boxred,fill=white,rounded corners,text width=1.9cm,align=center,font=\small] at (10.1,1.9) {\textbf{兼并收购}\\一体化};
+  \draw[->,thick] (0,-0.5)--(10.6,-0.5) node[right,font=\scriptsize]{股权与控制强度};
+  \node[font=\scriptsize] at (1.4,-0.9) {灵活，成本低};
+  \node[font=\scriptsize] at (7.6,-0.9) {风险共担、共享收益};
+\end{tikzpicture}
+\end{center}
+\figCaption{图4\quad 企业战略联盟光谱：从契约式合作到并购}}
+
+% ---------- 图5：治理光谱 ----------
+\newcommand{\figGovernance}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \node[draw=boxgreen,fill=bggreen,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\small] (m) at (0,0) {市场\\价格治理};
+  \node[draw=boxorange,fill=bgorange,rounded corners,minimum width=3.4cm,minimum height=1.0cm,align=center,font=\small] (a) at (4.6,0) {联盟\\股权、契约等中间治理};
+  \node[draw=boxred,fill=bgred,rounded corners,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\small] (f) at (9.2,0) {企业（内部化）\\等级治理};
+  \draw[<->,thick] (m)--(a); \draw[<->,thick] (a)--(f);
+  \node[font=\scriptsize] at (4.6,-1.1) {联盟是介于市场与企业之间的中间形态（交易成本经济学视角）};
+\end{tikzpicture}
+\end{center}
+\figCaption{图5\quad 交易成本视角下的三种治理方式}}
+
+% ---------- 图6：战略-结构匹配 ----------
+\newcommand{\figStructureFit}{%
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+  \node[draw=boxorange,fill=bgorange,rounded corners,minimum width=2.6cm,minimum height=0.9cm,font=\small] (s1) at (0,2.4) {多国化战略};
+  \node[draw=boxblue,fill=bgblue,rounded corners,minimum width=2.6cm,minimum height=0.9cm,font=\small] (s2) at (0,1.2) {全球化战略};
+  \node[draw=boxgreen,fill=bggreen,rounded corners,minimum width=2.6cm,minimum height=0.9cm,font=\small] (s3) at (0,0) {跨国化战略};
+  \node[draw=boxorange,fill=white,rounded corners,minimum width=4.6cm,minimum height=0.9cm,font=\small] (t1) at (6.6,2.4) {全球区域事业部制（分权）};
+  \node[draw=boxblue,fill=white,rounded corners,minimum width=4.6cm,minimum height=0.9cm,font=\small] (t2) at (6.6,1.2) {全球产品事业部制（集权）};
+  \node[draw=boxgreen,fill=white,rounded corners,minimum width=4.6cm,minimum height=0.9cm,font=\small] (t3) at (6.6,0) {全球矩阵结构（双重汇报）};
+  \draw[->,thick] (s1)--(t1); \draw[->,thick] (s2)--(t2); \draw[->,thick] (s3)--(t3);
+  \node[font=\scriptsize] at (3.3,3.2) {战略决定结构};
+\end{tikzpicture}
+\end{center}
+\figCaption{图6\quad 国际化战略与组织结构的匹配关系}}
+
+% ============================================================
+\section{国际化战略（教材第7章）}
+
+\subsection{企业国际化的概念与进程}
+\begin{defbox}[国际化的定义]
+企业国际化是指企业跨越国界，在两个或两个以上国家从事生产、销售、研发等经营活动的过程；它不仅是市场扩张，更是资源配置、管理模式与战略思维的全球化演进。
+\end{defbox}
+
+\begin{keybox}[国际化三阶段]
+\begin{center}
+\begin{tabular}{|p{2.2cm}|p{3.4cm}|p{7.2cm}|}
+\hline
+\textbf{阶段} & \textbf{特征} & \textbf{要点}\\\hline
+初级阶段 & 出口导向，国内思维主导 & 间接或直接出口；国际业务只是国内市场的补充\\\hline
+高级阶段 & 海外投资，国际导向转型 & 开展海外直接投资（FDI），建立生产基地或分支机构，利用全球资源\\\hline
+超级阶段 & 全球整合，跨国化思维 & 全球价值链深度整合与重构，成为真正的跨国企业\\\hline
+\end{tabular}
+\end{center}
+\end{keybox}
+
+\begin{defbox}[全球价值链两种驱动模式]
+\textbf{生产者驱动}：由生产者投资推动，技术与资本密集型，靠核心技术与生产能力构筑壁垒，典型行业：汽车、航空航天、高端装备、半导体。\\
+\textbf{购买者驱动}：由拥有品牌优势和销售渠道的购买者主导，核心是品牌运营、渠道掌控与供应链整合，典型行业：服装、鞋业、家居、日用消费品。\\
+两种模式并非互斥，会随企业全球化进程动态演进。
+\end{defbox}
+
+\subsection{国际化的动因}
+\begin{keybox}[国际化动因：传统与新兴]
+\textbf{传统动因}（四寻求）：\textbf{寻求资源}（获取国内稀缺的原材料、劳动力）；\textbf{寻求市场}（突破本土规模限制）；\textbf{寻求效率}（利用各国成本差异与区位优势）；\textbf{全球战略}（整合全球资源与能力，打造全球竞争优势）。
+
+\textbf{新兴动因}：\textbf{能力升级}（向发达国家标杆企业学习技术与管理）；\textbf{价值重构}（抢占技术专利、品牌、渠道、人才等战略性资产）。
+\end{keybox}
+\exam{常考“国际化动因有哪些”：答“四传统+两新兴”，并结合案例（如吉利并购沃尔沃=抢占战略资产/能力升级）。}
+
+\subsection{国际化的风险}
+\begin{warnbox}[三类国际化风险]
+\begin{center}
+\begin{tabular}{|p{1.9cm}|p{6.0cm}|p{4.6cm}|}
+\hline
+\textbf{类型} & \textbf{核心威胁} & \textbf{PPT案例}\\\hline
+政治风险 & 政策干预、国有化、地缘冲突、恐怖主义，冲击海外资产安全与经营合法性 & TikTok遭遇“不卖就禁”法案\\\hline
+经济风险 & 汇率剧烈波动、恶性通胀、区域经济衰退 & 东南亚金融危机中货币贬值\\\hline
+经营风险 & 跨文化管理冲突、劳工权益差异、供应链跨国中断、本土化难题 & 欧美企业在亚洲“水土不服”\\\hline
+\end{tabular}
+\end{center}
+应对：建立全球化风险预警机制，强化本土化合规，市场多元化布局分散单一市场风险。
+\end{warnbox}
+
+\subsection{国际化的优势来源}
+\begin{defbox}[国家特定优势与企业特定优势]
+\textbf{国家特定优势}（波特钻石模型）四要素：①生产要素（人力、天然资源、知识资本、基础设施）；②需求要素（本国需求规模与结构，推动创新升级）；③关联与辅助行业（有竞争力的供应商与产业集群）；④企业战略与竞争（组织管理、战略及国内同业竞争）。四要素相互强化、动态演进。
+
+\textbf{企业特定优势}：企业自身拥有的、能跨国转移的、能克服国际化劣势的资源和能力，包括技术优势、品牌优势、市场能力优势（分销与营销网络）、管理能力优势（国际化管理与跨文化能力）。
+\end{defbox}
+
+\subsection{国际化进入方式及其选择}
+\begin{keybox}[五种进入方式比较]
+\begin{center}
+\small
+\begin{tabular}{|p{1.6cm}|p{1.9cm}|p{4.7cm}|p{4.6cm}|}
+\hline
+\textbf{方式} & \textbf{投入/风险/控制} & \textbf{优势} & \textbf{局限}\\\hline
+出口 & 低/低/低 & 启动简单、资金压力小、进退灵活 & 运输成本高，缺乏本地控制力，受贸易壁垒与汇率影响\\\hline
+许可/特许 & 低/低/低 & 低成本快速扩张，借力本地伙伴 & 收益分成有限，易培养竞争对手，难控质量与品牌\\\hline
+战略联盟 & 中/中/中 & 资源互补，共担风险，获取本地知识与渠道 & 协调成本高，文化冲突，利益分配与决策效率受制\\\hline
+跨国并购 & 高/高/高 & 快速进入市场，获得渠道、技术、人才 & 资金巨大，整合难度极高，估值风险与失败率高\\\hline
+全资子公司 & 高/高/高 & 完全掌控、独享收益、技术品牌保密 & 周期长、投入大，独自承担全部风险\\\hline
+\end{tabular}
+\end{center}
+\textbf{影响选择的因素}：外部因素（目标国市场规模、生产成本、政策法规、文化环境，及国际竞争态势）；内部因素（产品特性、资金人力技术资源、国际化投入意愿与管理能力）。
+\end{keybox}
+\figEntryModes
+
+\subsection{国际化的战略选择}
+\begin{keybox}[业务层国际化战略]
+\textbf{国际低成本战略}：全球供应链整合与标准化生产，规模效应与精细管理，案例宜家。\\
+\textbf{国际高差异战略}：产品创新、极致体验与品牌塑造，案例苹果。\\
+\textbf{国际聚焦战略}：专注全球某一细分市场，案例意大利高端瓷砖。\\
+\nb{业务层三种战略即三种基本竞争战略（成本领先、差异化、聚焦）在国际范围的运用。}
+\end{keybox}
+
+\begin{keybox}[公司层国际化战略]
+\begin{center}
+\small
+\begin{tabular}{|p{2.0cm}|p{2.5cm}|p{4.8cm}|p{3.2cm}|}
+\hline
+\textbf{战略} & \textbf{压力组合} & \textbf{做法} & \textbf{案例}\\\hline
+多国化 & 高地方响应 低全球整合 & 分权管理，子公司高度自主，适应各地口味与政策 & 雀巢：日本抹茶KitKat、印度咖喱Maggi\\\hline
+全球化 & 低地方响应 高全球整合 & 集权管理，全球统一标准，追求规模经济 & 微软：标准化操作系统与办公软件\\\hline
+跨国化 & 高地方响应 高全球整合 & 最复杂，整合全球资源协同创新又灵活响应 & 宝洁：全球整合研发供应链，区域本土化营销\\\hline
+\end{tabular}
+\end{center}
+\end{keybox}
+\figIntlMatrix
+
+\subsection{国际化的管理模式}
+\begin{defbox}[战略与组织结构匹配]
+多国化 $\rightarrow$ \textbf{全球区域事业部制}（以区域为中心分权，区域事业部负责本区域所有产品）；\\
+全球化 $\rightarrow$ \textbf{全球产品事业部制}（以产品为中心集权，产品事业部负责该产品全球业务）；\\
+跨国化 $\rightarrow$ \textbf{全球矩阵结构}（兼顾产品与区域，双重汇报，管理最复杂）。
+\end{defbox}
+\figStructureFit
+
+% ============================================================
+\section{企业战略的推进方式（教材第8章）}
+
+\subsection{企业战略联盟}
+\begin{defbox}[战略联盟的定义与特征]
+两个或以上企业在保持独立法人地位的前提下，自愿结成长期伙伴关系，在市场进入、技术交换等领域实现共存与互惠的战略行为。\\
+特征：\textbf{长期性}（区别于短期交易）、\textbf{重大性}（涉及核心业务与关键资源）、\textbf{非垄断性}（互利共赢，不限制竞争）。
+\end{defbox}
+
+\begin{warnbox}[战略联盟 vs 合谋战略]
+\begin{center}
+\begin{tabular}{|p{3.0cm}|p{4.2cm}|p{4.2cm}|}
+\hline
+ & \textbf{战略联盟} & \textbf{合谋战略}\\\hline
+合作要点 & 资源、市场、渠道、风险 & 价格、产量\\\hline
+对行业产出的影响 & 高于一般竞争状况 & 低于一般竞争状况\\\hline
+对行业价格的影响 & 低于一般竞争状况 & 高于一般竞争状况\\\hline
+\end{tabular}
+\end{center}
+\end{warnbox}
+
+\begin{keybox}[联盟三种形式]
+\textbf{合资企业}（Joint Venture）：对等出资（通常50:50）组建独立法人，共同管理；例：广汽本田、广汽丰田。\\
+\textbf{交叉持股联盟}：相互持有股份，形成长期资本联结；例：广汽集团与日系车企在关键零配件领域组建的数十家交叉持股企业。\\
+\textbf{非产权战略联盟}（契约式）：不涉及股权，灵活、成本低，形式包括：战略性外购（外包非核心业务，如海尔与东软IT外包）、特许经营（麦当劳、肯德基、希尔顿）、合作开发（IBM联合12家企业组建量子计算联盟）。
+\end{keybox}
+\figAllianceSpectrum
+
+\begin{keybox}[联盟的层次与类型]
+\textbf{公司层联盟}（服务整体战略）：多元化战略联盟、协同效应战略联盟、特许经营模式（例：美国蓝带啤酒授权中国蓝带集团）。\\
+\textbf{业务层联盟}（强化具体业务竞争优势）：互补型（比亚迪与壳牌）、竞争反应型（大众与福特；通用与比亚迪）、降低风险型（宝洁初入中国与广州肥皂厂合资）。\\
+\textbf{市场环境视角}：静态市场（准入与特许，如花旗入股浦发）、动态市场（敏捷创新，如IT）、标准市场（互补与规模）。
+\end{keybox}
+
+\begin{defbox}[联盟的动因]
+(一)联盟的价值：交易成本经济学视角（价格治理、中间治理、等级治理三者之间，联盟居中）；资源基础观视角（资源互补）。\\
+(二)追求扩张发展：获得规模与范围经济同时分担风险成本；低成本进入新市场；挑战“大企业病”。\\
+(三)提升竞争优势：弥补“战略缺口”；增强“组织学习”；完善价值链；应对网络化竞争。
+\end{defbox}
+\figGovernance
+
+\begin{warnbox}[联盟的风险与治理]
+\textbf{四类风险}：合作目的的冲突；合作合同的天然缺陷（不完全契约）；文化与管理模式的冲突；投入不对等的机会主义风险（专用性资产被“锁定”）。\\
+\textbf{合作问题}：联盟企业兼有强烈的合作和欺诈合作伙伴的双重动机。表现：事前机会主义（逆向选择，“空头支票”）、事后机会主义（道德风险）、敲竹杠（专用性投资）。\\
+\textbf{治理机制}：①伙伴选择：互补与兼容，\textbf{3C原则}（兼容Compatibility、能力Capability、承诺投入Commitment）；②努力机制：以投入激励投入、利益分配体现努力程度；③信任机制：连续博弈与信誉机制。\\
+\textbf{联盟管理流程}：联盟目标管理 $\rightarrow$ 类型决策 $\rightarrow$ 伙伴选择 $\rightarrow$ 谈判与契约 $\rightarrow$ 运行管理 $\rightarrow$ 绩效评估。
+\end{warnbox}
+
+\subsection{企业兼并收购}
+\begin{defbox}[兼并与收购的概念]
+\textbf{兼并}（Merger）：两个或以上经济实体以基本平等方式组合成新实体，原有法人资格不复存在，常表现为“强强联合”。\\
+\textbf{收购}（Acquisition）：一家公司购买另一家公司的资产或股权而获得控制权，目标公司通常仍保持独立法人地位。
+\end{defbox}
+
+\begin{keybox}[并购的类型]
+\begin{center}
+\small
+\begin{tabular}{|p{2.0cm}|p{5.0cm}|p{5.2cm}|}
+\hline
+\textbf{类型} & \textbf{含义与目的} & \textbf{PPT案例}\\\hline
+横向并购 & 同一产业链、同一价值链环节企业之间；扩大份额、消除竞争、规模经济 & 比亚迪电子收购捷普移动电子业务；瀚蓝环境收购粤丰环保\\\hline
+纵向并购 & 价值链不同环节（供应商、制造商、分销商）；降低交易成本、保障供应 & 特斯拉收购ATW、Hibar；富士康收购夏普\\\hline
+混合并购 & 不同产业、无直接业务关联；分散风险、新增长点 & 微软（Visio、Skype、LinkedIn、动视暴雪）；亚马逊\\\hline
+跨国并购 & 主并方与目标方总部在不同国家；获取海外市场、技术、资源 & 罗博特科收购ficonTEC；梅花生物收购协和发酵\\\hline
+\end{tabular}
+\end{center}
+其他分类：按动机分善意并购（直接）与恶意并购（间接）；按支付方式分现金并购、股票并购、综合证券并购、杠杆并购。
+\end{keybox}
+
+\begin{keybox}[并购的五大动因]
+①突破行业壁垒（政策、技术专利、准入）；②加速市场切入（比自建大幅缩短周期，存量市场整合提高集中度）；③扩大市场影响力；④加速技术与产品迭代（收购科创型企业获取技术与团队）；⑤平滑实现多元化扩张（降低跨界学习成本与试错风险）。
+\end{keybox}
+
+\begin{defbox}[并购的三大效应]
+\textbf{协同效应}：并购后收益高于两企业独立存在时预期收益之和，来源于规模经济、范围经济、业务结构优化重组、产业控制能力增强。\\
+\textbf{战略效应}：通过并购达成某些战略目的（如战略转型）。\\
+\textbf{财务效应}：证券持有者财富增加，含股票预期效应、税收效应、资金杠杆效应。\\
+教材结论：以经营绩效为标准，协同效应是关键；以战略转型为标准，战略效应是关键；只有存在显著协同与战略效应，财务效应才有保证。
+\end{defbox}
+
+\begin{warnbox}[并购的七大风险]
+整合的困难；对并购对象评估不充分；巨额或超正常水平的债务；难以形成协同与合力；过度多元化；管理者过度关注并购；公司过于庞大。\\
+\nb{“七七定律”（案例材料）：70\%的并购未实现预期目标，其中70\%源于文化融合失败。}
+\end{warnbox}
+
+\begin{keybox}[有效并购的策略与德鲁克五原则]
+\textbf{五条策略}：精心选择与评价（文化融合度优先，韦尔奇：文化差异过大即使财务回报可观也应放弃）；全力争取友好并购；留足整合缓冲空间（避免一刀切）；“己所不欲，勿施于人”（善待被并购方核心人才）；警惕“并购成瘾”（不替代内部创新，防总部管控失序）。\\
+\textbf{德鲁克五原则}：互利共赢；核心驱动（有明确战略协同点）；尊重差异；管理赋能（一年内提供成熟上层管理支持）；激励共进（首年内双方核心管理层均获晋升或发展机会）。\\
+\textbf{价值公式}：并购战略的价值 = 协同效应 $-$ 并购溢价（并购溢价 = 并购价格 $-$ 企业内在价值）。
+\end{keybox}
+\figMAFlow
+
+\subsection{企业重组}
+\begin{defbox}[重组的概念与形式]
+企业在内外部环境发生重大变化时，以收缩或整顿为目的，对人员、组织、业务等进行的战略性改变。\\
+\textbf{人员重组}（精简、裁员）：快速降本止血，风险是核心人才流失与士气下降（Meta 2022--2024年累计裁员2万人以上）。\\
+\textbf{组织重组}：调整架构、权责与机制，使组织与战略匹配（中国船舶集团南北船重组；微软AI研究与产品开发整合）。\\
+\textbf{业务重组}：剥离非核心业务，聚焦核心赛道（TCL科技、IBM分拆Kyndryl、英特尔90亿美元出售NAND业务给SK海力士）。
+\end{defbox}
+\begin{keybox}[有效重组的五条策略]
+审时度势把握机遇；主动求变引领变革（思科）；灵活选择渐进式或突变式；软硬兼施，重在“软件”升级（公司治理、战略管理机制、企业文化）；以人为本，讲究操作艺术。
+\end{keybox}
+
+% ============================================================
+\section{案例卡（五个课堂案例）}
+\nb{以下案例卡依据发给的案例材料整理，数据均来自材料；材料没有的内容不编造。框架与论点为可用思路，具体表述以教材为准。}
+
+\begin{infobox}[案例卡1 DeepSeek入局空调（美的）]
+\textbf{背景}：2025年3月1日，美的在佛山发布搭载DeepSeek大模型的鲜冷感（鲜净感）空气机T6与首款一体式厨房空调，主题“懂空气，更懂你”，空调从“机械控温”走向“空气思考”。（注：标题虽为DeepSeek入局，实际主体是美的以AI重构产品。）
+
+\textbf{关键事实与数据}：
+\begin{itemize}[nosep,leftmargin=*]
+\item 美的空调扎根40年；2023年家用空调收入超1100亿元，全球每售出5台空调即有1台出自美的。
+\item 三个时代：节能（一晚一度电）$\rightarrow$舒适（无风感，市占率超30\%）$\rightarrow$健康（空气机整合六大功能，2024年高端市场增速45\%），现迈向4.0集成时代。
+\item 技术：MoE架构，多意图识别准确率98.7\%；私有化部署DeepSeek，与自研“美言大模型”融合；多模态感知，“环境预判、自主决策、持续进化”。
+\item 研发：23000+研发人员（硕博7000+），五年研发费用近600亿元；有效专利64895件，全球第七、中国企业第一。
+\item 厨房空调：日均厨房作业2.4小时；3550W大冷量，6分钟出风降8$^{\circ}$C；四重防油；无外机设计安装由4小时缩至2.5小时；9万+家庭安装，覆盖率不足0.2\%（5.4亿家庭），“几乎贴着成本价推广”。
+\end{itemize}
+
+\textbf{对应框架}：①差异化战略（技术创新与产品差异化，抓用户痛点）；②核心能力与资源基础观（研发、专利、制造积累）；③价值链（研发与制造智能化，灯塔工厂）；④新品类先发优势；⑤与DeepSeek的技术合作可视作非产权联盟（合作开发）。
+
+\textbf{可用论点}：差异化来自“技术+场景痛点”双驱动；低价推广新品类是培育市场的先发策略；研发投入与专利是可持续差异化的壁垒；借助外部大模型是以联盟弥补自身短板的“资源互补”。
+\end{infobox}
+
+\begin{infobox}[案例卡2 乐视的生态扩张与困境]
+\textbf{背景}：贾跃亭1996年下海，2003年创办西伯尔（2007年新加坡上市），2004年上线乐视网，后构建“硬件+内容+平台+应用”生态，横跨视频、影视、电视、手机、汽车、体育、金融、云计算七大子生态；案例结尾提出其为何走向困境并退市。
+
+\textbf{关键事实与数据}：
+\begin{itemize}[nosep,leftmargin=*]
+\item 版权战略：低价囤版权（2007年均价1.74万元/部，2008年2.68万元/部，2009年1.47万元/部，三年共5850万元）；版权暴涨后分销获利，2010年8月创业板上市（首家A股在线视频网站）。
+\item 向上游：2008年投资成立乐视影业前身；2013年10月收购花儿影视100\%股权；2014年3月乐视体育独立，2016年3月B轮投后估值205亿元；其余视频网站多选横向并购，乐视伸向产业链上游。
+\item 硬件：2009年云视频播放机（乐视盒子），2012年9月宣布进军智能电视，2013年5月发布超级电视，S50热销；2015年4月超级手机面世。
+\item 汽车：2014年筹备，控股易到用车，成立零派乐享；2016年6月与广汽、众诚成立大圣科技。
+\item 金融：2016年发起新沃财险、乐乐发理财、重庆小贷；乐视云：2014年1月成立，2016年3月A轮融资10亿元。
+\end{itemize}
+
+\textbf{对应框架}：①多元化战略（相关与非相关多元化，生态式扩张）；②纵向一体化（向上游内容的后向一体化）；③并购与重组（收购花儿影视；资本运作）；④联盟（大圣科技）；⑤并购风险（过度多元化、巨额债务、管理者精力分散、公司过于庞大）。
+
+\textbf{可用论点}：优点——资源共享与协同、自有渠道（Lemall与Lepar）降低对第三方依赖；缺点——战线过长，资金与管理资源被摊薄，各业务尚未站稳即扩张，现金流与融资依赖资本市场，最终因资金链断裂而陷入困境（结局论述以材料及教材为准）。
+\end{infobox}
+
+\begin{infobox}[案例卡3 吉利并购沃尔沃十年]
+\textbf{背景}：2010年吉利控股集团并购沃尔沃汽车，属中国企业“走出去”的代表性跨国并购；材料以沃尔沃亚太区总裁袁小林口吻回顾十年。
+
+\textbf{关键事实与数据}：
+\begin{itemize}[nosep,leftmargin=*]
+\item 业绩：全球销量2019年705452辆，较2010年翻番（2009年33.48万辆）；中国销量154559辆，十年增长五倍；估值由并购时18亿美元增长近10倍。
+\item 在华体系：2010年之前仅进口代理，销售公司成立时188人；现有三个整车厂、一个发动机厂、亚太总部、研发与设计中心，员工逾8000人。
+\item 战略：并购当年明确“稳定欧美成熟市场，发展包括中国在内的新兴市场，保持高端豪华定位”；“放虎归山”，“吉利是吉利，沃尔沃是沃尔沃”，充分授权。
+\item 阶段：2010--2015年战略转型期（全球生产全球销售），2016--2019年全球复兴第二阶段（新平台90/60/40系），2020年起“新四化”（电动化、网联化、智能化、共享化）。
+\item 协同：联合开发CMA模块化平台，成立技术研发中心与领克合资公司；2020年2月探讨业务合并重组；与奥托立夫成立合资公司Zenuity。
+\item “七七定律”：70\%的并购未达预期，其中70\%因文化融合失败。
+\end{itemize}
+
+\textbf{对应框架}：①跨国并购与国际化进入方式；②国际化动因：能力升级与价值重构（抢占品牌、技术等战略资产）；③有效并购策略（尊重差异、留缓冲、德鲁克五原则、友好并购）；④协同效应与战略效应；⑤战略联盟（合资企业领克、Zenuity）。
+
+\textbf{可用论点}：成功关键是“战略清晰+充分授权+文化尊重+协同共享平台”；吉利获得品牌、技术与国际化经验，沃尔沃获得资金与新兴市场（中国）；并购价值=协同效应$-$溢价，1+1>2。
+\end{infobox}
+
+\begin{infobox}[案例卡4 格兰仕二次创业]
+\textbf{背景}：2000年6月，梁庆德（“德叔”）交棒梁昭贤；“德叔”时代以成本领先从零发展为“世界工厂”（1992年入微波炉行业，1995年中国第一，1998年世界第一）；梁昭贤任务是从“世界工厂”变为“世界品牌”。
+
+\textbf{关键事实与数据}：
+\begin{itemize}[nosep,leftmargin=*]
+\item 微波炉微利：2000年前后中低端均价约500元，利润仅20--30元；技术投入保持在销售额3\%以上，研发资金增加一倍以上。
+\item 进军空调（相关多元化，“两条腿走路”）：20亿元打造年产1600万台的全球最大空调基地，总投资超5亿美元；小家电项目同步上马。
+\item 空调业绩不顺：2006冷冻年内外销约380万台（增30\%），内销仅约130万台，远低于目标；铜铝涨价、行业价格战、利润仅几个点；总经理频繁更替。
+\item 架构由分权到集权：2005年三个独立销售公司（微波炉、空调、生活电器）合并为中国销售总公司（企划、销售、终端、营运）并设海外贸易总公司，原因是“资源分散和浪费”。
+\item 人才国际化：引入三星背景韩国人任CTO，家乐福、麦德龙背景的经理人；引韩日专家精细化管理；“快餐”转“煲汤”。
+\end{itemize}
+
+\textbf{对应框架}：①业务战略：由成本领先转向品牌与技术（差异化）；②多元化战略（相关多元化：微波炉$\rightarrow$空调$\rightarrow$小家电）；③组织结构与战略匹配（集权整合资源）；④国际化：由OEM“世界工厂”到自有“世界品牌”（国际低成本向国际高差异）。
+
+\textbf{可用论点}：二次创业的实质是战略转型——由规模与成本驱动转向品牌与技术驱动，由单一产品转向多元产品；成败可从两面论述——空调内销未达目标、总经理更替说明多元化与品牌转型代价大；但自有产业链、光波技术、集权整合与研发投入又为长期奠基。“三次创业”问题可答：视空调内销与品牌地位是否站稳而定，需看资源能否支撑（依材料作开放论述）。
+\end{infobox}
+
+\begin{infobox}[案例卡5 携程入侵传统旅游业]
+\textbf{背景}：1999年梁建章、季琦、沈南鹏聚会，在网上书店、建材市场与旅游三选一，最终选择旅游并成立携程，充当航空公司和酒店的“渠道商”，业务核心是机票、酒店预订，依靠会员卡与上海呼叫中心及IT后台。
+
+\textbf{关键事实与数据}：
+\begin{itemize}[nosep,leftmargin=*]
+\item 传统旅游业：综合毛利率大多不足10\%，门槛低、地域分割，门店成本高。
+\item 携程2005财年：营收5.212亿元（增56\%）；净利润2.242亿元（增68.4\%）；净利率43\%（2004年40\%）；纳斯达克市盈率约50倍（网易约30倍）。
+\item 2006年4月市值15亿美元，是e龙的5倍，高于新浪、搜狐、盛大。
+\item 梁建章以“沃尔玛、星巴克、麦当劳”为典范，不学雅虎、eBay、Google的多元化；资料补充：2014年收购e龙，2015年收购去哪儿。
+\end{itemize}
+
+\textbf{对应框架}：①业务战略：聚焦（差异化聚焦：商务客户）；②价值链整合者与商业模式创新（线上线下、呼叫中心）；③横向并购（收购e龙、去哪儿）；④波特五力（讨论题：复制模式到医疗、教育、房地产是否成功，用五力找原因）；⑤专注与多元化的对比。
+
+\textbf{可用论点}：“深耕一个模式”可获高利润与高估值；整合上下游资源、向酒店航空争取折扣获佣金；并购同业巩固垄断地位（横向并购提高集中度）；在其他行业复制失败时可用五力分析（进入威胁、替代品、供应商与买方议价能力、同业竞争）解释。
+\end{infobox}
+
+% ============================================================
+\section{全书易混概念对照与答题模板}
+
+\subsection{易混概念对照表}
+\begin{warnbox}[易混概念速查（一）业务战略与多元化]
+\begin{center}
+\small
+\begin{tabular}{|p{2.6cm}|p{5.2cm}|p{5.0cm}|}
+\hline
+\textbf{概念A} & \textbf{概念B} & \textbf{区分要点}\\\hline
+成本领先（低成本定位） & 差异化 & 前者以低成本取得价格优势，后者以独特价值取得溢价\\\hline
+成本聚焦 & 差异化聚焦 & 都面向细分市场，前者靠低成本，后者靠独特性\\\hline
+相关多元化 & 非相关多元化 & 前者基于共享资源能力产生协同，后者主要靠财务与风险分散\\\hline
+前向一体化 & 后向一体化 & 向下游（分销、客户）或向上游（供应商）延伸\\\hline
+\end{tabular}
+\end{center}
+\end{warnbox}
+
+\begin{warnbox}[易混概念速查（二）国际化与推进方式]
+\begin{center}
+\small
+\begin{tabular}{|p{2.6cm}|p{5.2cm}|p{5.0cm}|}
+\hline
+\textbf{概念A} & \textbf{概念B} & \textbf{区分要点}\\\hline
+业务层国际化战略 & 公司层国际化战略 & 前者低成本、高差异、聚焦；后者多国化、全球化、跨国化\\\hline
+多国化 & 全球化 & 多国化重地方响应、分权；全球化重全球整合、集权\\\hline
+国家特定优势 & 企业特定优势 & 前者来自本国钻石模型四要素；后者来自企业技术、品牌、市场、管理能力\\\hline
+生产者驱动 & 购买者驱动 & 前者技术资本密集，后者品牌渠道主导\\\hline
+战略联盟 & 合谋战略 & 前者合作资源市场，提高产出、降低价格；后者合作价格产量\\\hline
+合资企业 & 交叉持股 & 前者新设独立法人对等出资；后者相互持股、不新设实体\\\hline
+兼并 & 收购 & 兼并：原法人资格消失；收购：目标公司通常仍独立\\\hline
+横向 & 纵向 \& 混合并购 & 同一环节；上下游环节；无业务关联\\\hline
+协同 & 战略 \& 财务效应 & 收益大于之和；达成战略目的；证券持有人财富增加\\\hline
+人员 & 组织 \& 业务重组 & 裁员精简；调整架构机制；调整业务组合与剥离\\\hline
+\end{tabular}
+\end{center}
+\end{warnbox}
+
+\subsection{答题模板}
+\begin{keybox}[简答题模板（10分）：要点式]
+\textbf{格式}：定义一句话 $\rightarrow$ 分点列出3--5个要点（每点“关键词+一句解释”）$\rightarrow$ 如有余力，补一句案例。\\
+\textbf{分点原则}：不堆砌空话；先写教材原有关键词，再补解释；按教材顺序，便于对照评分点。\\
+\textbf{常见题例}：国际化动因（四传统+两新兴）；进入模式比较；联盟三种形式；并购风险；联盟风险；德鲁克五原则。
+\end{keybox}
+
+\begin{keybox}[论述题模板（20分）：总分总]
+\begin{enumerate}[nosep,leftmargin=*]
+\item \textbf{开头}（2--3句）：界定核心概念，点明观点或结构。
+\item \textbf{框架}：交代所用理论（如三种基本竞争战略、五力、价值链、钻石模型、三大效应）。
+\item \textbf{分论点}：3--4个，每个“观点+理论依据+企业例子”。
+\item \textbf{比较或辩证}：优缺点、适用条件、风险。
+\item \textbf{结论与建议}：回扣题目，给出针对性建议。
+\end{enumerate}
+\tip{论述宜条理清晰、分段、带小标题，字数约400--600字；业务战略为重点，公司战略深度较低。}
+\end{keybox}
+
+\begin{keybox}[案例分析模板（30分，三个小问）]
+\textbf{通用四步}：①\textbf{定位}：判断案例处于业务层还是公司层，涉及哪种战略；②\textbf{套框架}：选取对应教材框架（并购类型、联盟形式、国际化动因等）；③\textbf{引事实}：引用案例中的数据与事件作为证据；④\textbf{下结论}：给出判断并说明理由，必要时提出建议。
+
+\begin{center}
+\small
+\begin{tabular}{|p{3.0cm}|p{9.4cm}|}
+\hline
+\textbf{常见小问} & \textbf{答题要点}\\\hline
+“属于何种战略/类型” & 先给结论，再对照定义逐项论证，写出判断依据\\\hline
+“动因/原因是什么” & 外部（环境、竞争、机会）+内部（资源、能力、目标），不少于3点\\\hline
+“有何风险/问题” & 套用教材风险清单，并结合材料中的具体表现\\\hline
+“你认为成功/失败吗” & 先表态，正反两面论述，最后以长期与短期视角收束\\\hline
+“提出建议” & 针对问题，提出可操作措施，并说明预期效果\\\hline
+\end{tabular}
+\end{center}
+\nb{案例题答案必须引用材料中的事实，避免只写理论；每小问写满分点，控制在题目留白范围内。}
+\end{keybox}
+
+% ============================================================
+\section{术语对照表（教材 vs PPT）}
+\nb{老师说明：命题依据教材，PPT有而教材无的不考；试卷中术语差异将以括号并列。下表为复习时的同义对照，具体以教材为准。}
+
+\begin{formulabox}[术语对照表]
+\begin{center}
+\small
+\begin{tabular}{|p{4.0cm}|p{4.2cm}|p{4.2cm}|}
+\hline
+\textbf{教材术语} & \textbf{PPT或课堂常用说法} & \textbf{说明}\\\hline
+低成本定位战略 & 成本领先战略 & 同一概念，试卷并列写\\\hline
+差异化定位战略 & 差异化战略 & 同一概念\\\hline
+聚焦战略（成本聚焦、差异化聚焦） & 集中化战略 & 同一概念\\\hline
+基本竞争战略 & 业务层战略、竞争战略 & 业务战略为考试重点\\\hline
+战略联盟 & 合作战略、联盟 & 本章称“企业战略联盟”\\\hline
+非产权战略联盟 & 契约式联盟 & 同一概念\\\hline
+战略性外购 & 外包（Outsourcing） & 非核心业务外部化\\\hline
+兼并收购 & 并购（M\&A） & 兼并与收购严格区分，合称并购\\\hline
+全资子公司 & 绿地投资 & 新建企业方式进入\\\hline
+许可经营 & 许可/特许 & 国际化进入方式；第8章“特许经营”属联盟形式\\\hline
+多国化战略 & 多国本土化战略 & 高地方响应、低全球整合\\\hline
+跨国化战略 & 跨国战略 & 高响应、高整合\\\hline
+全球区域事业部制 & 区域事业部 & 与多国化匹配\\\hline
+企业重组 & 重构、收缩 & 分人员、组织、业务三类\\\hline
+\end{tabular}
+\end{center}
+\end{formulabox}
+
+\begin{notebox}[提醒]
+本表依据发放的PPT与老师录音整理，教材原文用词若有出入，一律以教材为准。国际化战略与第8章属公司层战略，考试深度较低，但“越靠前讲的公司战略要求越高”，建议熟记框架与对照关系。
+\end{notebox}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>战略管理 · 期末复习站</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-mark">战</div>
+      <div class="header-titles">
+        <h1>战略管理</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="progress-pill">
+        <span>进度 <strong id="progressText">0/9</strong></span>
+        <div class="progress-bar-mini"><div class="progress-bar-mini-fill" id="progressFill"></div></div>
+      </div>
+      <div class="exam-date-pill">📅 12月5日考试</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span>🧭</span>
+          <span class="sidebar-title-text">章节导航</span>
+        </div>
+      </div>
+      <nav class="nav-list" id="navList" aria-label="章节导航"></nav>
+      <div class="sidebar-footer">
+        <button class="nav-item nav-collapse" id="collapse" type="button">
+          <span class="nav-icon">◀</span>
+          <span class="nav-text-wrap"><span class="nav-text">收起侧栏</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <section class="hero-card">
+            <div>
+              <h2>《战略管理》期末复习总览</h2>
+              <p>涵盖全部课程章节考点、星级重点标注、Mermaid 知识框架、经典案例拆解、单题自测与原始课件。</p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-jump="5">🔥 第五章 业务层战略（最高重点）</button>
+                <button class="btn-secondary" type="button" data-jump="0">📋 考情与攻略</button>
+                <button class="btn-secondary" type="button" data-jump="cases">💼 30分案例库</button>
+              </div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-title">题型与分值（100 分）</div>
+              <div class="score-grid">
+                <div class="score-item">
+                  <div class="num">20 分</div>
+                  <div class="lbl">选择题 · 10×2分</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">30 分</div>
+                  <div class="lbl">简答题 · 3×10分</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">20 分</div>
+                  <div class="lbl">论述题 · 1×20分</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">30 分</div>
+                  <div class="lbl">案例分析 · 3小问</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="scope-strip">
+            <div class="scope-card hot">
+              <h3>🎯 核心重点：业务层战略</h3>
+              <p><strong>第五章 业务层战略</strong>（低成本定位/成本领先、差异化、聚焦及其细分类型与课堂讨论题）是命题重中之重。</p>
+            </div>
+            <div class="scope-card warn">
+              <h3>📏 公司层战略：越靠前越重要</h3>
+              <p>考查基础概念与核心框架，优先级：<strong>纵向一体化与多元化 &gt; 国际化 &gt; 并购与联盟</strong>。</p>
+            </div>
+            <div class="scope-card info">
+              <h3>🚫 不考范围与术语规则</h3>
+              <p><strong>第4章、第9章</strong>及 PPT 独有补充不考；术语差异（如低成本定位/成本领先）作答皆可。</p>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <h3>📚 章节目录</h3>
+          </div>
+
+          <section class="chapter-grid" id="chapterGrid"></section>
+        </div>
+      </div>
+
+      <div class="iframe-container" id="frameWrap">
+        <iframe id="frame" title="章节内容"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="切换章节导航" aria-expanded="false">☰</button>
+  <script src="site.js"></script>
+</body>
+</html>
