@@ -1,0 +1,129 @@
+% !TeX program = xelatex
+% 双栏高密度省墨纯知识点讲义（表格通栏、无黑点、矢量圆圈数字、一至五星级标注）
+\documentclass[a4paper,oneside,zihao=5,fontset=fandol]{ctexbook}
+
+\usepackage{amsmath,amssymb}
+\usepackage{tikz} % 矢量圆圈数字（与五号汉字等高协调、零缺字）
+\usepackage[
+  margin=1.5cm,
+  footskip=0.8cm
+]{geometry}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+
+% ===== 正常舒适双栏版面设置 =====
+\linespread{1.22}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\columnsep}{1.6em}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{black!25}}
+\pagestyle{plain}
+\raggedbottom
+
+% ===== 标题与正文紧贴（保持最小下间距） =====
+\ctexset{
+  chapter/break=\par,
+  chapter/beforeskip=8pt,
+  chapter/afterskip=2pt,
+  chapter/format=\Large\bfseries
+}
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {\thesection}{0.5em}{}[\vspace{-1pt}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}{0.4em}{}
+\titlespacing*{\subsection}{0pt}{4pt}{1pt}
+
+% ===== 省墨无底色重点框（紧凑内边距） =====
+\newtcolorbox{mybox}[1]{
+  title={#1},
+  enhanced,
+  frame hidden,
+  interior hidden,
+  title hidden,
+  borderline west={1.6pt}{0pt}{black!60},
+  borderline east={0.2pt}{0pt}{black!35},
+  borderline horizontal={0.2pt}{0pt}{black!35},
+  coltitle=black,
+  fonttitle=\bfseries\small,
+  boxsep=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,
+  before skip=2pt,after skip=2pt,
+  arc=0mm,
+  titlerule=0.3pt,
+  titlerule style={draw=black!40}
+}
+
+% ===== 星级标注：【⋆】一到五星（amssymb \bigstar 矢量星，黑白打印清晰无缺字） =====
+\newcommand{\sfive}{\textbf{【$\bigstar\bigstar\bigstar\bigstar\bigstar$】}}
+\newcommand{\sfour}{\textbf{【$\bigstar\bigstar\bigstar\bigstar$】}}
+\newcommand{\sthree}{\textbf{【$\bigstar\bigstar\bigstar$】}}
+\newcommand{\stwo}{\textbf{【$\bigstar\bigstar$】}}
+\newcommand{\sone}{\textbf{【$\bigstar$】}}
+
+% ===== 新/旧标注 =====
+\newcommand{\kn}{\textbf{【新】}}
+\newcommand{\ko}{\textbf{【旧】}}
+
+% ===== 矢量圆圈数字 ①–⑩（正文首行缩进 2em；表格内与文字同行不换行） =====
+\newif\ifintable
+\newcommand{\cnum}[1]{%
+  \ifintable\else\par\noindent\hspace{2em}\fi\tikz[baseline=(c.base)]{%
+    \node[shape=circle,draw=black!85,line width=0.45pt,inner sep=0.6pt,minimum size=1.05em,font=\scriptsize\bfseries] (c) {#1};%
+  }\hspace{0.3em}%
+}
+\newcommand{\cOne}{\cnum{1}}
+\newcommand{\cTwo}{\cnum{2}}
+\newcommand{\cThree}{\cnum{3}}
+\newcommand{\cFour}{\cnum{4}}
+\newcommand{\cFive}{\cnum{5}}
+\newcommand{\cSix}{\cnum{6}}
+\newcommand{\cSeven}{\cnum{7}}
+\newcommand{\cEight}{\cnum{8}}
+\newcommand{\cNine}{\cnum{9}}
+\newcommand{\cTen}{\cnum{10}}
+
+% ===== 通栏开关：表格（序号行内）/ 插图（序号仍按正文缩进） =====
+\newcommand{\startfulltable}{%
+  \end{multicols}%
+  \vspace{-2pt}%
+  \begingroup\small\intabletrue\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}%
+}
+\newcommand{\stopfulltable}{%
+  \endgroup\intablefalse%
+  \vspace{-2pt}%
+  \begin{multicols}{2}%
+}
+\newcommand{\startfullfig}{%
+  \end{multicols}%
+  \vspace{-2pt}%
+  \begingroup\small
+}
+\newcommand{\stopfullfig}{%
+  \endgroup%
+  \vspace{-2pt}%
+  \begin{multicols}{2}%
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries 《战略管理》知识点汇总}
+\end{center}
+\vspace{-2pt}
+
+\begin{multicols}{2}
+\input{pure_p1}
+
+\setcounter{chapter}{4}
+\input{pure_p2}
+\end{multicols}
+
+\end{document}

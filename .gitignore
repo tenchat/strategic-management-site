@@ -6,3 +6,9 @@ desktop.ini
 ~$*.ppt
 ~$*.pptx
 *.tmp
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.bak

@@ -1,0 +1,202 @@
+\documentclass[zihao=5,a4paper,fontset=fandol]{ctexart}
+\usepackage[top=0.72cm,bottom=0.72cm,left=0.88cm,right=0.88cm]{geometry}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage[normalem]{ulem}
+\usepackage{fancyhdr}
+
+\pagestyle{empty}
+\setlength{\columnsep}{4.5mm}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{black!25}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.0pt}
+\linespread{1.03}
+\setlist{nosep,leftmargin=1.1em,topsep=0.8pt,partopsep=0pt}
+
+% 配色定义（省墨清晰）
+\definecolor{navy}{RGB}{24,58,108}
+\definecolor{tealc}{RGB}{16,96,96}
+\definecolor{amber}{RGB}{150,78,10}
+\definecolor{crimson}{RGB}{145,28,28}
+\definecolor{slatebg}{RGB}{243,246,250}
+\definecolor{warnbg}{RGB}{253,245,245}
+\definecolor{boxgreen}{RGB}{0,128,0}
+\definecolor{boxgray}{RGB}{100,100,100}
+\definecolor{boxpurple}{RGB}{128,0,128}
+
+% 课本/PPT新旧标注宏（与 preamble.tex 同名）
+\newcommand{\bknew}[1]{\textbf{\textcolor{boxgreen}{[课本·新]}} #1}
+\newcommand{\pptold}[1]{\textbf{\textcolor{boxgray}{[PPT·旧]}} #1}
+\newcommand{\bkcmp}[1]{\textbf{\textcolor{boxpurple}{[新旧对照]}} #1}
+
+% 紧凑模块标题
+\newcommand{\secbar}[2][navy]{%
+  \vspace{2.2pt}%
+  \noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \color{white}\bfseries\small #2}}%
+  \vspace{1.5pt}\par
+}
+\newcommand{\subtag}[1]{\textbf{\color{navy}【#1】}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% 顶部通栏横幅
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=1.5mm,left=6pt,right=6pt,top=3.5pt,bottom=3.5pt,boxrule=0pt]
+  \centering
+  {\color{white}\bfseries\large 《战略管理》考前 10 分钟终极速查卡}\\[1.5pt]
+  {\color{white!90}\footnotesize 闭卷考试（12月5日 $\cdot$ 120分钟 $\cdot$ 满分100分）$\mid$ 命题以教材为准 $\mid$ 不考第4、9章 $\mid$ 业务层战略为核心重点}
+\end{tcolorbox}
+\vspace{-4pt}
+
+\begin{multicols}{2}
+\small
+
+% ==================== 模块 1 ====================
+\secbar[navy]{一、考试情报与时间分配速览}
+\begin{itemize}
+  \item \textbf{题型分值}：单选 $10\times2=20$ 分（15m）；简答 $3\times10=30$ 分（30m）；论述 $1\times20=20$ 分（25m）；案例分析 $1$ 题 $3$ 问 $=30$ 分（40m）；留 10m 检查。\textbf{无多选、判断、填空}。
+  \item \textbf{范围铁律}：\textbf{以教材为准}，PPT 有而教材无的不考；明确\textbf{排除第 4 章}（战略问题确认与基本战略选择）与\textbf{第 9 章}（战略实施）。
+  \item \textbf{权重重心}：\textbf{第 5 章业务层战略为重中之重}；公司层战略（第 6--8 章）考基础概念，且遵循“\textbf{越靠前讲，要求越高}”。
+  \item \textbf{术语兼容}：教材与 PPT 表述差异在试卷中以括号并列（如“低成本定位战略（成本领先战略）”），作答任选其一均可得分。
+\end{itemize}
+
+% ==================== 模块 2 ====================
+\secbar[navy]{二、全书基础框架一行速记（第 1--3 章）}
+\subtag{第 1 章 导论}
+\begin{itemize}
+  \item \textbf{战略三层次}：公司层（进哪些行业/资源配置）$\to$ 业务层（单一行业如何赢）$\to$ 职能层（研发/生产/营销协同落地）。\bkcmp{战略定义三特征课本为\textbf{连续性、一致性、创新性}（PPT 称一致/集中/连续）；新增\textbf{制度基础观}。}
+  \item \textbf{战略管理过程}：战略分析（外+内）$\to$ 战略选择与制定 $\to$ 战略实施与控制（动态闭环）。\textbf{愿景}（未来蓝图）vs \textbf{使命}（存在理由与业务范围）。
+\end{itemize}
+
+\subtag{第 2 章 外部环境分析（答“可以做什么” $\to$ 机会 O / 威胁 T）}
+\begin{itemize}
+  \item \textbf{分析步骤与 PESTPN}：\bkcmp{课本四步：确认重要因素$\to$确定关键因素$\to$预测趋势$\to$判断影响+\textbf{EFE 矩阵}（PPT 为扫描/监测/预测/评估）。}宏观六要素：政治(P)、经济(E)、社会文化(S)、技术(T) + \textbf{人口(P)、自然(N)}。
+  \item \textbf{波特五力与行业}：①潜在进入者威胁（壁垒高则威胁小）；②现有竞争者对抗（\bkcmp{课本 8 项因素含“经营目的多样性”}）；③替代品威胁；④买方议价；⑤供方议价。生命周期：导入$\to$成长$\to$成熟$\to$衰退。\bknew{\textbf{战略生态网络}}含战略群组（群组间有\textbf{移动壁垒}）与战略网络五功能。
+\end{itemize}
+
+\subtag{第 3 章 内部环境分析（答“能够做什么” $\to$ 优势 S / 劣势 W）}
+\begin{itemize}
+  \item \textbf{资源与能力}：\bkcmp{\textbf{3 大类（表 3-1）}：有形（实物/财务/组织）、无形（\textbf{技术资源}归无形/声誉）、\textbf{人力资源单列}（PPT 误把技术归有形、人力归无形）。}静态能力 + \textbf{动态能力}（感知、获取、重构）。
+  \item \textbf{核心专长（核心能力）VRIN/VRIO}：\textbf{V}价值性、\textbf{R}稀缺性、\textbf{I}难以模仿性、\textbf{N}不可替代性（后改 \textbf{O}可组织性）。V=竞争对等；V+R=暂时优势；V+R+I+N/O=持续优势。警惕\textbf{路径依赖}或过度多元化转化为\textbf{核心障碍}。
+  \item \textbf{价值链与 SWOT}：基本活动 5 项 + 支持活动\textbf{4 项（勿漏采购管理）}。\bkcmp{SWOT（SO/WO/ST/WT）产出是\textbf{“策略”而非“战略”}（3.5）。}
+\end{itemize}
+
+% ==================== 模块 3 ====================
+\secbar[tealc]{三、第 5 章 业务层战略核心矩阵（重中之重）}
+{\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}L{1.45cm}Y Y Y@{}}
+\toprule
+\textbf{战略类型} & \textbf{范围与优势来源} & \textbf{实施条件与组织} & \textbf{主要风险} \\
+\midrule
+\textbf{低成本定位}\newline（成本领先） & 整体市场；规模经济、学习曲线、工艺流程、低要素成本、严控费用 & 持续资本投入、标准化生产、严密量化考核、降本激励 & 技术革新颠覆；被对手模仿；忽视品质与需求变化 \\
+\textbf{高差异定位}\newline（差异化） & 整体市场；产品性能、研发创新、品牌形象、专属服务、渠道体验 & 强研发与营销能力、跨部门协作、鼓励创新并容忍失败 & 溢价过高顾客弃购；差异点被模仿；需求转向标准化 \\
+\textbf{成本聚焦} & 狭窄细分市场；专注细分需求、精简流程构建成本壁垒 & 细分市场规模足够且无对手聚焦；专业化与精简管理 & 成本优势被宽市场对手缩小；细分基础因技术/偏好消失 \\
+\textbf{差异化聚焦} & 狭窄细分市场；深挖独特痛点，塑造专属价值与高溢价 & 深度洞察细分客户、高度专业化研发与服务能力 & 目标市场过小难盈利；宽市场对手切入再细分 \\
+\bottomrule
+\end{tabularx}
+}
+\vspace{1.5pt}
+\begin{itemize}
+  \item \textbf{“夹在中间”（Stuck in the middle）}：成本高于成本领先者、特色弱于差异化者，缺乏明确优势且回报最低。
+  \item \textbf{整合性定位与价值曲线重构}：打破“低成本 vs 高差异”二元对立，\textbf{非简单叠加}，须靠组织协同与重构价值曲线（蓝海思路）同时实现低成本与高价值感知。
+  \item \textbf{动态竞争}：先动优势（技术领先、抢占资源、转换成本）vs 后动优势（搭便车、避试错）。\bkcmp{预测对手反应 4 变量：行为性质、\textbf{参与者声誉}（PPT 写“市场信号传递”）、市场产品依赖度、资源可利用度。}
+\end{itemize}
+
+% ==================== 模块 4 ====================
+\secbar[navy]{四、公司层战略与推进方式速查（第 6--8 章）}
+\subtag{第 6 章 公司层战略：纵向一体化与多元化}
+\begin{itemize}
+  \item \textbf{纵向一体化}：\bkcmp{课本归入\textbf{纵向行业多元化}（6.2.2）}，含后向（上游）与前向（下游）。\emph{三大理论}：①减少机会主义（\textbf{资产专用性}越高动力越强）；②降市场交易费用；③连续生产降本。\emph{弊端}：高杠杆、柔性差、高退出壁垒、平衡难。\emph{替代}：外包、长约、联盟。
+  \item \textbf{多元化与总部控制}：相关多元化（纵向+共享型，求\textbf{协同与范围经济} $C(\sum X_i)<\sum C(X_i)$）vs 不相关多元化（分散风险）。赖利--鲁迈特：单一($>95\%$)、主导($70\%\text{--}95\%$)、相关/不相关($<70\%$)。绩效呈\textbf{倒 U 型}（需\textbf{归核化}）。\bknew{总部三控制（战略/财务/混合控制）；\textbf{BCG 矩阵}（6.4）。}
+\end{itemize}
+
+\subtag{第 7 章 国际化战略}
+\begin{itemize}
+  \item \textbf{价值链升级与业务层}：\bknew{GVC 升级路径：\textbf{OEA$\to$OEM$\to$ODM$\to$OBM}}（防底端锁定）。业务层：国际低成本（宜家）、国际高差异（苹果）、国际聚焦（意高端瓷砖）。
+  \item \textbf{公司层国际化与 7.6 三大管理模式（课本仅 3 种，不含“国际战略”）}：
+    ①\textbf{多国化}（低整合+高响应，\bknew{\textbf{分散联合体}}+\textbf{全球区域事业部制}，雀巢/飞利浦）；
+    ②\textbf{全球化}（高整合+低响应，\bknew{\textbf{集中管理模式}}+\textbf{全球产品事业部制}，丰田/松下，\pptold{微软}）；
+    ③\textbf{跨国化}（高整合+高响应，\bknew{\textbf{跨国整合管理模式}}+\textbf{全球矩阵结构}，福特，\pptold{宝洁}）。
+  \item \textbf{五种进入模式（投入/风险/控制递增）}：出口 $\to$ 许可/特许（特许需持续监督帮助）$\to$ 战略联盟/合资（资产型合资 vs 非资产型契约）$\to$ 跨国并购（10\%以上股权）$\to$ 建立全资子公司（\pptold{绿地投资}）。
+  \item \textbf{动因与优势}：\bknew{3 手段（国家差异/规模/范围）$\times$ 3 目标（降本提效/降险/学习创新）}；四传统（资源/市场/效率/全球战略）+ \bkcmp{两新兴：\textbf{学习、寻求战略性资产}（PPT 称能力升级/价值重构）}。\bkcmp{企业特定优势 4 类：\textbf{技术（含管理技巧）、消费者认同、市场、投入优势}（PPT 旧称技术/品牌/市场/管理）}；国家特定优势看钻石模型四要素。
+\end{itemize}
+
+\subtag{第 8 章 企业战略的推进方式}
+\begin{itemize}
+  \item \textbf{战略联盟}：保持独立法人、长期伙伴、不构成价格/产出垄断（\pptold{长期/重大/非垄断}）。形式：①合资；②交叉持股；③非产权契约式（战略性外购[五优势]、特许、合作开发）。\bkcmp{\textbf{3 层次}（公司/业务/\textbf{职能层}）；业务层\textbf{4 类}：互补[纵/横]、竞争反应、降低风险、\textbf{减少竞争/共谋联盟}[显性非法/隐性]}。风险：目的冲突、合同不完善、文化冲突、专用性资产机会主义（达目的解散/并购非失败）。\pptold{（老师点名课本无、不考）合作问题（逆向选择/道德风险/敲竹杠）及 3C 治理/六环节}。
+  \item \textbf{兼并收购（M\&A）}：\bkcmp{兼并原法人消失；收购目标方\textbf{可能独立也可能被整合}}。类型：横向、纵向、混合（\bknew{产品扩张/地域扩张/纯粹混合}）、跨国（正向/反向国际化）。\bknew{希特成功七要素}、五大策略（留有余地/俘虏视角/防并购成瘾）、\textbf{德鲁克五原则}。\pptold{三大效应、七风险、价值=协同$-$溢价（课本未收录）}。
+  \item \textbf{8.3 企业重组}（匹配收缩战略）：\bknew{\textbf{人员重组}三种裁员法（先进先出伤忠诚、后进先出损创新、按绩效致机会主义）}；\textbf{组织重组}（架构匹配）；\textbf{业务重组}\bknew{\textbf{黄金原则}：\textbf{战略相关亏损留、战略不相关盈利售}}。有效重组五策略（重“软件”+关注弱势群体）。
+\end{itemize}
+
+% ==================== 模块 5 ====================
+\secbar[amber]{五、全书十大课本 vs PPT 新旧口径避坑与术语对照}
+{\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\linewidth}{@{}L{1.1cm}L{3.55cm}Y@{}}
+\toprule
+\textbf{章节} & \textbf{课本为准（建议作答）} & \textbf{PPT 旧说法与避坑要点} \\
+\midrule
+第1章 & 连续性/一致性/创新性；制度基础观 & PPT 写一致/集中/连续；VUCA \\
+第2章 & 四步+EFE；竞争8因素；战略生态网络 & PPT 写扫描监测预测评估；7因素 \\
+第3章 & 资源3类：\textbf{技术归无形、人力单列} & PPT 误分2类（技术有形/人力无形） \\
+第3章 & 支持活动\textbf{4项含采购}；SWOT为\textbf{策略} & PPT 缺采购；泛称四类“战略” \\
+第5章 & 低成本定位/高差异定位/聚焦；独特性/整合性 & 成本领先/差异化（试卷括号并列） \\
+第5章 & 动态竞争预测反应含\textbf{参与者声誉} & PPT 第2项写“市场信号传递” \\
+第6章 & 纵向一体化归\textbf{纵向行业多元化}；三控制/BCG & PPT 单章讲一体化；总部四模式 \\
+第7章 & FSA 4类(技术含管理/认同/市场/投入)；\textbf{仅3种} & PPT 称技术品牌市场管理；多列国际战略 \\
+第8章 & 联盟\textbf{3层次/业务层4类(含共谋)}；8.3重组 & PPT 漏职能层与共谋；\textbf{治理/3C不考} \\
+术语 & 非产权/战略性外购/建立全资子公司 & 契约式/外包/绿地投资（同义对照） \\
+\bottomrule
+\end{tabularx}
+}
+\vspace{1.5pt}
+\begin{tcolorbox}[colback=warnbg,colframe=crimson!75,arc=1mm,left=3.5pt,right=3.5pt,top=2pt,bottom=2pt,boxrule=0.4pt]
+\textbf{\color{crimson}考场高频核心防踩坑（考前必扫）}
+\begin{enumerate}[nosep,leftmargin=1.25em]
+  \item \textbf{范围与口径铁律}：第 4、9 章不考；PPT 独有（如第 8 章合作治理/3C）不考；口径冲突一律\textbf{以课本为准}。
+  \item \textbf{PESTPN 与五力边界}：宏观共六要素勿漏\textbf{人口(P)/自然(N)}；五力\textbf{只有五力}（互补品/政府/群组非五力）；进入壁垒高$\to$威胁\textbf{小}。
+  \item \textbf{VRIN 与资源坑}：V+R 仅\textbf{暂时}优势，须加 I 才持续；表 3-1 中\textbf{技术归无形、人力单列}，SWOT 是\textbf{策略}非战略。
+  \item \textbf{业务层两大坑}：低成本$\neq$廉价低质；整合性定位$\neq$简单叠加（防“夹在中间”）；规模经济靠单品产量，范围经济靠多业务共享。
+  \item \textbf{第 7--8 章高频坑}：公司层国际化\textbf{仅 3 种}不含国际战略；企业特定优势按课本 4 类答；收购目标方\textbf{可独立可整合}；业务重组\textbf{相关亏损留、不相关盈利售}。
+\end{enumerate}
+\end{tcolorbox}
+
+% ==================== 模块 6 ====================
+\secbar[tealc]{六、简答 / 论述 / 案例 三套考场答题模板}
+\subtag{1. 简答题（3 题 $\times$ 10 分 $\cdot$ 要点式）}
+\begin{itemize}
+  \item \textbf{结构}：1 句核心定义 $\to$ 分点列 \textbf{3--5 条要点}（每条“\textbf{教材关键词 + 1 句解释}”）$\to$ 余力补 1 句案例。
+  \item \textbf{铁律}：直击评分点，不堆砌空话；按教材原词顺序作答（如：五力、VRIN、低成本来源与风险、一体化动因/弊端、国际化动因、联盟三形式、德鲁克五原则）。
+\end{itemize}
+
+\subtag{2. 论述题（1 题 $\times$ 20 分 $\cdot$ 总分总 $\cdot$ 400--600 字）}
+\begin{itemize}
+  \item \textbf{五段式}：①\textbf{破题}（2--3 句界定核心概念、亮明总观点）；②\textbf{搭框架}（交代所用教材理论）；③\textbf{分论点}（3--4 段带小标题，每段“观点 + 理论依据 + 企业实例”）；④\textbf{辩证分析}（优缺点、适用条件或潜在风险）；⑤\textbf{收束建议}（回扣题干给针对性对策）。
+\end{itemize}
+
+\subtag{3. 案例分析题（1 题 3 问 $\times$ 10 分 $=30$ 分 $\cdot$ 四步法）}
+\begin{itemize}
+  \item \textbf{通用四步}：①\textbf{定层次}（业务层还是公司层？哪种战略？）；②\textbf{套框架}（对应教材模型）；③\textbf{引事实}（\textbf{必须引用案例数据/事件}，忌纯背书）；④\textbf{下结论/提建议}。
+  \item \textbf{常见设问速配}：
+    \emph{判类型}（先结论+对照定义逐项印证）；
+    \emph{析动因}（外部环境+内部资源 $\ge 3$ 点）；
+    \emph{找风险}（教材风险清单+材料具体表现）；
+    \emph{评成败}（先表态+正反辩证+长短期收束）；
+    \emph{提建议}（针对痛点给可操作举措与预期效果）。
+\end{itemize}
+
+\end{multicols}
+\end{document}

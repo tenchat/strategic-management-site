@@ -11,6 +11,17 @@ const units = [
     desc: '100分题型分布、不考章节排除、新旧术语对照表、复习优先级矩阵与论述/案例高分模板。'
   },
   {
+    id: 'papers',
+    group: '考前总览',
+    badge: '打印刷卷',
+    title: '模拟卷与打印资料库',
+    file: 'unit/papers.html',
+    icon: '📄',
+    stars: '★★★★★ 14份PDF+ZIP',
+    core: true,
+    desc: '汇集知识点汇总、章节练习、模拟卷 A–E 及独立评分答案册、考前速查卡、9天复习计划与全套 ZIP 打包下载。'
+  },
+  {
     id: '1',
     group: '基础与环境分析（第1-3章）',
     badge: '第 1 章',

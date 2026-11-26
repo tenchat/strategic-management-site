@@ -1,0 +1,16 @@
+%%{init: {'theme':'base', 'themeVariables': {'primaryColor':'#ffffff','primaryTextColor':'#000000','primaryBorderColor':'#000000','lineColor':'#000000','secondaryColor':'#ffffff','tertiaryColor':'#ffffff','fontSize':'19px','fontFamily':'Microsoft YaHei, SimSun, sans-serif'}}}%%
+flowchart TB
+  subgraph IO["① 产业组织模式 I/O（市场基础观）· 波特 · 由外而内"]
+    direction LR
+    A1[外部环境] --> A2[行业结构] --> A3[战略制定] --> A4[获取资源能力] --> A5[实施] --> A6[超额收益]
+  end
+  subgraph RBV["② 资源基础模式 RBV · 彭罗斯等 · 由内而外"]
+    direction LR
+    B1[资源] --> B2[能力] --> B3[核心专长 VRIN] --> B4[行业结构 选适配行业] --> B5[制定] --> B6[实施] --> B7[超额收益]
+  end
+  subgraph INS["③ 制度基础观 · 彭维刚 2000 · 第三根支柱"]
+    direction LR
+    C1[制度 正式+非正式约束] <--> C2[组织 产业状况+企业资源] --> C3[战略选择内生结果]
+  end
+  IO ~~~ RBV
+  RBV ~~~ INS
