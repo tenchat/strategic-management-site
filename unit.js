@@ -170,10 +170,13 @@ document.querySelectorAll('[data-jump-unit]').forEach(btn => {
   });
 });
 
-// 默写模式 (Cloze Recall Mode)
+// 默写模式 (Semantic Cloze Mode: 仅隐藏人工精准标注的 .cloze 重点，不盲目隐藏所有加粗)
 (function initReciteMode() {
   const navInner = document.querySelector('.nav-bar-inner');
   if (!navInner) return;
+
+  const clozeEls = document.querySelectorAll('.page-wrap .cloze');
+  if (!clozeEls.length) return;
 
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -181,6 +184,7 @@ document.querySelectorAll('[data-jump-unit]').forEach(btn => {
   btn.id = 'reciteModeBtn';
   btn.setAttribute('aria-pressed', 'false');
   btn.textContent = '🧠 默写模式';
+  btn.title = '仅隐藏标注的核心考点，点击单处可独立显示/遮盖';
 
   const starFilter = navInner.querySelector('.star-filter');
   if (starFilter) {
@@ -195,20 +199,124 @@ document.querySelectorAll('[data-jump-unit]').forEach(btn => {
     document.body.classList.toggle('recite-mode', active);
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
-    btn.textContent = active ? '👁️ 显示全部' : '🧠 默写模式';
+    btn.textContent = active ? `👁️ 显示全部 (${clozeEls.length})` : '🧠 默写模式';
     if (!active) {
-      document.querySelectorAll('.page-wrap strong.revealed').forEach(el => el.classList.remove('revealed'));
+      document.querySelectorAll('.page-wrap .cloze.revealed').forEach(el => el.classList.remove('revealed'));
     }
   });
 
-  // Click any blurred <strong> to reveal/hide individually
+  // 点击单个隐藏重点可独立展开/收起
   const pageWrap = document.querySelector('.page-wrap');
   if (pageWrap) {
     pageWrap.addEventListener('click', e => {
       if (!document.body.classList.contains('recite-mode')) return;
-      const target = e.target.closest('.card strong, .qa-answer strong');
+      const target = e.target.closest('.cloze');
       if (!target) return;
       target.classList.toggle('revealed');
     });
   }
+})();
+
+// 卡片知识点掌握标记 (Per-Card Mastery Checkbox + localStorage)
+(function initCardMastery() {
+  const MASTERY_KEY = 'strategy_card_mastery_v1';
+  const unitId = document.body.dataset.unitId || location.pathname;
+  const cards = Array.from(document.querySelectorAll('.page-wrap .card'));
+  if (!cards.length) return;
+
+  const loadAll = () => {
+    try {
+      return JSON.parse(localStorage.getItem(MASTERY_KEY) || '{}');
+    } catch {
+      return {};
+    }
+  };
+
+  const saveAll = data => {
+    try {
+      localStorage.setItem(MASTERY_KEY, JSON.stringify(data));
+    } catch {}
+  };
+
+  const stateMap = loadAll();
+
+  // 顶部导航栏增加本页掌握进度统计
+  const navInner = document.querySelector('.nav-bar-inner');
+  let summaryPill = null;
+  if (navInner) {
+    summaryPill = document.createElement('span');
+    summaryPill.className = 'mastery-summary-pill';
+    summaryPill.id = 'masterySummaryPill';
+    const starFilter = navInner.querySelector('.star-filter');
+    if (starFilter) {
+      starFilter.appendChild(summaryPill);
+    } else {
+      navInner.appendChild(summaryPill);
+    }
+  }
+
+  const cardKeys = [];
+
+  function updateSummary() {
+    if (!summaryPill) return;
+    const masteredCount = cardKeys.filter(k => !!stateMap[k]).length;
+    summaryPill.textContent = `✓ 已掌握 ${masteredCount}/${cardKeys.length}`;
+  }
+
+  cards.forEach((card, idx) => {
+    const heading = card.querySelector('.card-header h2, .card-header h3, h2, h3');
+    const titleSnippet = heading ? heading.textContent.trim().slice(0, 28) : `card-${idx}`;
+    const cardKey = `${unitId}::${idx}::${titleSnippet}`;
+    cardKeys.push(cardKey);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'card-mastery-btn';
+    btn.innerHTML = '<span class="mastery-box" aria-hidden="true">✓</span><span class="mastery-label">未掌握</span>';
+
+    const applyState = mastered => {
+      card.classList.toggle('card-mastered', mastered);
+      btn.classList.toggle('mastered', mastered);
+      btn.setAttribute('aria-pressed', String(mastered));
+      const label = btn.querySelector('.mastery-label');
+      if (label) label.textContent = mastered ? '已掌握' : '未掌握';
+    };
+
+    applyState(!!stateMap[cardKey]);
+
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const next = !stateMap[cardKey];
+      if (next) {
+        stateMap[cardKey] = true;
+      } else {
+        delete stateMap[cardKey];
+      }
+      saveAll(stateMap);
+      applyState(next);
+      updateSummary();
+    });
+
+    const header = card.querySelector('.card-header');
+    if (header) {
+      let rightWrap = header.querySelector('.card-header-right');
+      if (!rightWrap) {
+        rightWrap = document.createElement('div');
+        rightWrap.className = 'card-header-right';
+        // 将原有星级徽章等右侧元素收拢到一起，确保掌握框稳居最右上角
+        Array.from(header.children).forEach(child => {
+          if (!/^H[1-6]$/.test(child.tagName)) {
+            rightWrap.appendChild(child);
+          }
+        });
+        header.appendChild(rightWrap);
+      }
+      rightWrap.appendChild(btn);
+    } else {
+      btn.classList.add('floating-mastery');
+      card.appendChild(btn);
+    }
+  });
+
+  updateSummary();
 })();
