@@ -2,13 +2,24 @@ const units = [
   {
     id: 'mindmap',
     group: '考前总览',
-    badge: '思维导图',
-    title: '全书 XMind 冲刺思维导图',
+    badge: '思维导图·全书',
+    title: '全书 XMind 导图（含课本口径）',
     file: 'unit/mindmap.html',
     icon: '🧠',
-    stars: '★★★★★ 考前速记',
+    stars: '★★★★★ 课本+PPT',
     core: true,
-    desc: '一图打通全书全部章节与分支考点，支持左右导图/逻辑图切换、背诵遮罩自测、速记口诀与搜索定位。'
+    desc: '融合课本与补充稿口径（870节点），标明新旧差异避坑，支持左右导图/逻辑图切换与背诵遮罩自测。'
+  },
+  {
+    id: 'mindmap-unit',
+    group: '考前总览',
+    badge: '思维导图·Unit',
+    title: '纯 Unit 课件 XMind 导图',
+    file: 'unit/mindmap-unit.html',
+    icon: '🗺️',
+    stars: '★★★★★ 纯Unit详写',
+    core: true,
+    desc: '严格仅基于本站 unit 章节提炼（997节点：191个独立三级考点+754条四级详写），原汁原味对应各章课件。'
   },
   {
     id: '0',
