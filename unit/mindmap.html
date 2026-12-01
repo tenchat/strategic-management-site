@@ -182,6 +182,8 @@
     background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
     background-size: 22px 22px;
     cursor: grab; overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
   }
   #stage.dragging { cursor: grabbing; }
 
@@ -1561,12 +1563,37 @@ window.addEventListener('mouseup', () => {
   stage.classList.remove('dragging');
 });
 
-// Touch panning
-let touchId = null;
+// Touch panning & two-finger pinch-to-zoom (mobile)
+let isPinching = false;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+let pinchWorldX = 0;
+let pinchWorldY = 0;
+
+function getTouchDist(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+
+function getTouchMid(t1, t2) {
+  return {
+    x: (t1.clientX + t2.clientX) / 2,
+    y: (t1.clientY + t2.clientY) / 2
+  };
+}
+
 stage.addEventListener('touchstart', (e) => {
-  if (e.touches.length === 1) {
+  if (e.touches.length === 2) {
+    isDragging = false;
+    isPinching = true;
+    const [t1, t2] = e.touches;
+    pinchStartDist = Math.max(10, getTouchDist(t1, t2));
+    pinchStartScale = state.scale;
+    const mid = getTouchMid(t1, t2);
+    pinchWorldX = (mid.x - state.tx) / state.scale;
+    pinchWorldY = (mid.y - state.ty) / state.scale;
+  } else if (e.touches.length === 1) {
+    isPinching = false;
     const t = e.touches[0];
-    touchId = t.identifier;
     isDragging = true;
     dragStartX = t.clientX;
     dragStartY = t.clientY;
@@ -1576,14 +1603,57 @@ stage.addEventListener('touchstart', (e) => {
 }, { passive: true });
 
 stage.addEventListener('touchmove', (e) => {
-  if (!isDragging || e.touches.length !== 1) return;
-  const t = e.touches[0];
-  state.tx = startTx + (t.clientX - dragStartX);
-  state.ty = startTy + (t.clientY - dragStartY);
-  applyTransform(false);
-}, { passive: true });
+  if (isPinching && e.touches.length === 2) {
+    e.preventDefault();
+    const [t1, t2] = e.touches;
+    const dist = getTouchDist(t1, t2);
+    const mid = getTouchMid(t1, t2);
+    const newScale = Math.max(0.22, Math.min(2.2, pinchStartScale * (dist / pinchStartDist)));
+    state.scale = newScale;
+    state.tx = mid.x - pinchWorldX * newScale;
+    state.ty = mid.y - pinchWorldY * newScale;
+    applyTransform(false);
+  } else if (isDragging && e.touches.length === 1) {
+    e.preventDefault();
+    const t = e.touches[0];
+    state.tx = startTx + (t.clientX - dragStartX);
+    state.ty = startTy + (t.clientY - dragStartY);
+    applyTransform(false);
+  }
+}, { passive: false });
 
-stage.addEventListener('touchend', () => { isDragging = false; });
+function handleTouchEnd(e) {
+  if (e.touches.length === 2) {
+    // Still 2 fingers down: re-anchor pinch
+    const [t1, t2] = e.touches;
+    isPinching = true;
+    isDragging = false;
+    pinchStartDist = Math.max(10, getTouchDist(t1, t2));
+    pinchStartScale = state.scale;
+    const mid = getTouchMid(t1, t2);
+    pinchWorldX = (mid.x - state.tx) / state.scale;
+    pinchWorldY = (mid.y - state.ty) / state.scale;
+  } else if (e.touches.length === 1) {
+    // Seamless transition from pinch to 1-finger pan without jump
+    isPinching = false;
+    isDragging = true;
+    const t = e.touches[0];
+    dragStartX = t.clientX;
+    dragStartY = t.clientY;
+    startTx = state.tx;
+    startTy = state.ty;
+  } else {
+    isPinching = false;
+    isDragging = false;
+  }
+}
+
+stage.addEventListener('touchend', handleTouchEnd, { passive: true });
+stage.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+
+// Prevent Safari native pinch-zoom hijacking on the canvas
+stage.addEventListener('gesturestart', (e) => e.preventDefault());
+stage.addEventListener('gesturechange', (e) => e.preventDefault());
 
 // Wheel zoom toward cursor
 stage.addEventListener('wheel', (e) => {
