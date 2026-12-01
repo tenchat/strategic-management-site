@@ -1,0 +1,1878 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《战略管理》期末冲刺 · XMind 思维导图</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --bg-dot: #d6deeb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --hot: #dc2626;
+    --hot-soft: #fef2f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body.dark {
+    --bg: #0b1120;
+    --bg-dot: #1e293b;
+    --surface: #131c31;
+    --surface-2: #1e293b;
+    --border: #26344d;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+    --accent: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --hot: #f87171;
+    --hot-soft: rgba(239, 68, 68, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --ok: #34d399;
+    --ok-soft: rgba(16, 185, 129, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Toolbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+  }
+
+  .toolbar-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 14px; letter-spacing: -0.2px;
+    margin-right: 4px; white-space: nowrap;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px;
+  }
+
+  .divider {
+    width: 1px; height: 20px; background: var(--border); margin: 0 2px;
+  }
+
+  .btn-group {
+    display: inline-flex; align-items: center;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2px; gap: 2px;
+  }
+
+  .tbtn {
+    border: none; background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 9px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.15s ease; white-space: nowrap;
+  }
+  .tbtn:hover { background: var(--surface); color: var(--text); }
+  .tbtn.active {
+    background: var(--surface); color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .tbtn.standalone {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 10px;
+  }
+  .tbtn.standalone:hover { border-color: var(--accent); color: var(--accent); }
+  .tbtn.recall-on {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff !important; border-color: transparent;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.32);
+  }
+
+  .search-wrap {
+    position: relative; display: flex; align-items: center;
+    flex: 0 1 200px; min-width: 140px;
+  }
+  .search-wrap input {
+    width: 100%; padding: 5px 26px 5px 28px;
+    border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+    font-size: 12px; font-family: inherit; outline: none;
+    transition: all 0.15s ease;
+  }
+  .search-wrap input:focus {
+    background: var(--surface); border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute; left: 8px; font-size: 12px; pointer-events: none; opacity: 0.65;
+  }
+  .search-clear {
+    position: absolute; right: 6px; border: none; background: transparent;
+    color: var(--text-3); cursor: pointer; font-size: 13px; display: none;
+    padding: 0 3px;
+  }
+  .search-count {
+    font-size: 11px; color: var(--text-3); white-space: nowrap;
+  }
+
+  .mastery-pill {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--ok);
+    background: var(--ok-soft); padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Chapter Quick-Jump Row */
+  .chapter-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px 7px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .chapter-bar::-webkit-scrollbar { display: none; }
+  .ch-pill {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; transition: all 0.15s ease;
+  }
+  .ch-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); color: var(--text); }
+  .ch-pill.active {
+    color: #fff !important; border-color: transparent !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .ch-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Canvas Stage */
+  #stage {
+    position: fixed; inset: 0;
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    cursor: grab; overflow: hidden;
+  }
+  #stage.dragging { cursor: grabbing; }
+
+  #viewport {
+    position: absolute; top: 0; left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  #edges-svg {
+    position: absolute; top: 0; left: 0;
+    overflow: visible; pointer-events: none;
+  }
+
+  #nodes-layer {
+    position: absolute; top: 0; left: 0;
+  }
+
+  /* Mindmap Nodes */
+  .mm-node {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+    line-height: 1.38;
+    white-space: nowrap;
+  }
+  .mm-node:hover { z-index: 10; }
+
+  /* Level 0: Root */
+  .mm-node.lvl-0 {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-size: 18px; font-weight: 800;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28), 0 0 0 3px rgba(37, 99, 235, 0.22);
+    letter-spacing: 0.3px;
+  }
+  body.dark .mm-node.lvl-0 {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    box-shadow: 0 12px 34px rgba(37, 99, 235, 0.42), 0 0 0 3px rgba(96, 165, 250, 0.28);
+  }
+  .mm-node.lvl-0 .node-sub {
+    display: block; font-size: 11px; font-weight: 500; opacity: 0.8; margin-top: 2px;
+  }
+
+  /* Level 1: Chapters */
+  .mm-node.lvl-1 {
+    color: #ffffff;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 14.5px; font-weight: 700;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  }
+  .mm-node.lvl-1:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* Level 2: Main Branches */
+  .mm-node.lvl-2 {
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 13px; font-weight: 700;
+    border: 1.5px solid var(--branch-color, var(--border));
+    box-shadow: var(--shadow-sm);
+  }
+  .mm-node.lvl-2:hover { box-shadow: var(--shadow-md); }
+
+  /* Level 3+: Leaf / Detail Knowledge Points */
+  .mm-node.lvl-3, .mm-node.lvl-4 {
+    background: var(--surface);
+    color: var(--text-2);
+    padding: 4.5px 10px;
+    border-radius: 7px;
+    font-size: 12.2px; font-weight: 500;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .mm-node.lvl-3:hover, .mm-node.lvl-4:hover {
+    border-color: var(--branch-color, var(--accent));
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Selected & Highlighted states */
+  .mm-node.selected {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+    z-index: 15;
+  }
+  .mm-node.search-hit {
+    background: #fef08a !important;
+    color: #713f12 !important;
+    border-color: #eab308 !important;
+    box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.35) !important;
+    z-index: 20;
+  }
+  .mm-node.dimmed { opacity: 0.25; }
+
+  /* Mastered check mark */
+  .mm-node.mastered {
+    border-color: var(--ok) !important;
+  }
+  .mm-node.lvl-3.mastered, .mm-node.lvl-4.mastered, .mm-node.lvl-2.mastered {
+    background: var(--ok-soft);
+  }
+  .mastered-badge {
+    font-size: 11px; color: var(--ok); font-weight: 800;
+  }
+
+  /* Tag pills inside nodes */
+  .ntag {
+    font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    letter-spacing: 0.2px; flex-shrink: 0;
+  }
+  .ntag.hot { background: #fee2e2; color: #b91c1c; }
+  .ntag.star { background: #fef3c7; color: #b45309; }
+  .ntag.trap { background: #ffedd5; color: #c2410c; }
+  .lvl-1 .ntag.hot { background: rgba(255,255,255,0.25); color: #fff; }
+  .lvl-1 .ntag.star { background: rgba(255,255,255,0.22); color: #fff; }
+  body.dark .ntag.hot { background: rgba(239,68,68,0.24); color: #fca5a5; }
+  body.dark .ntag.star { background: rgba(245,158,11,0.24); color: #fcd34d; }
+  body.dark .ntag.trap { background: rgba(249,115,22,0.24); color: #fdba74; }
+
+  /* Recall / Cloze Cram Mode */
+  body.recall-mode .mm-node.is-leaf:not(.revealed) .node-label {
+    filter: blur(5.5px);
+    opacity: 0.45;
+    transition: all 0.2s ease;
+  }
+  body.recall-mode .mm-node.is-leaf:not(.revealed) {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--surface),
+      var(--surface) 6px,
+      var(--surface-2) 6px,
+      var(--surface-2) 12px
+    );
+    border-style: dashed;
+  }
+  body.recall-mode .mm-node.is-leaf:not(.revealed):hover .node-label {
+    opacity: 0.72;
+  }
+  body.recall-mode .mm-node.is-leaf.revealed {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18);
+  }
+
+  /* Collapse Toggle Dot (XMind style) */
+  .mm-toggle {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 19px; height: 19px; border-radius: 50%;
+    border: 1.5px solid var(--branch-color, #94a3b8);
+    background: var(--surface); color: var(--branch-color, #64748b);
+    font-size: 10px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 12;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .mm-toggle:hover {
+    background: var(--branch-color, var(--accent));
+    color: #fff;
+    transform: translateY(-50%) scale(1.14);
+  }
+  .mm-toggle.right { right: -23px; }
+  .mm-toggle.left { left: -23px; }
+  .mm-toggle.collapsed {
+    background: var(--branch-color, var(--accent));
+    color: #fff;
+  }
+
+  /* Bottom-Left Zoom Controls */
+  .zoom-controls {
+    position: fixed; left: 16px; bottom: 16px; z-index: 25;
+    display: flex; align-items: center; gap: 4px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 4px 6px;
+    box-shadow: var(--shadow-md);
+  }
+  .zbtn {
+    border: none; background: transparent; color: var(--text-2);
+    width: 28px; height: 28px; border-radius: 7px; cursor: pointer;
+    font-size: 14px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .zbtn:hover { background: var(--surface-2); color: var(--text); }
+  .zoom-pct {
+    font-size: 12px; font-weight: 700; min-width: 44px; text-align: center;
+    color: var(--text-2); cursor: pointer;
+  }
+
+  /* Bottom-Right Detail / Memory Card */
+  .detail-card {
+    position: fixed; right: 16px; bottom: 16px; z-index: 26;
+    width: 340px; max-width: calc(100vw - 32px);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(16px); opacity: 0; pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .detail-card.open {
+    transform: translateY(0); opacity: 1; pointer-events: auto;
+  }
+  .dc-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .dc-crumb {
+    font-size: 11px; color: var(--text-3); margin-bottom: 3px;
+  }
+  .dc-title {
+    font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35;
+  }
+  .dc-close {
+    border: none; background: var(--surface-2); color: var(--text-3);
+    width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .dc-close:hover { color: var(--text); }
+  .dc-body {
+    font-size: 12.5px; color: var(--text-2); line-height: 1.6;
+    user-select: text;
+    background: var(--surface-2); border-radius: 9px; padding: 9px 11px;
+    margin-bottom: 10px;
+  }
+  .dc-body strong { color: var(--text); }
+  .dc-actions {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .dc-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 11px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .dc-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .dc-btn.done {
+    background: var(--ok); color: #fff; border-color: var(--ok);
+  }
+
+  /* Helper tip pill */
+  .hint-bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 20; pointer-events: none;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 14px; font-size: 11.5px; color: var(--text-3);
+    box-shadow: var(--shadow-sm); white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .hint-bar { display: none; }
+    .mastery-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="toolbar-row">
+    <div class="brand">
+      <span class="brand-badge">XMind 冲刺版</span>
+      <span>《战略管理》全书知识导图</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-group" title="切换导图布局">
+      <button class="tbtn active" id="layoutBalanced" type="button">⚖️ 左右导图</button>
+      <button class="tbtn" id="layoutRight" type="button">🌲 逻辑图</button>
+    </div>
+
+    <div class="btn-group" title="按层级展开，快速抓骨架">
+      <button class="tbtn" id="lvl1Btn" type="button">1级章</button>
+      <button class="tbtn active" id="lvl2Btn" type="button">2级骨架</button>
+      <button class="tbtn" id="lvl3Btn" type="button">3级考点</button>
+      <button class="tbtn" id="lvlAllBtn" type="button">全展开</button>
+    </div>
+
+    <button class="tbtn standalone" id="recallBtn" type="button" title="隐藏所有细节点，点击逐个自测背诵">🧠 背诵遮罩</button>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="搜考点/口诀/案例 (如 VRIO、70%)">
+      <button class="search-clear" id="searchClear" type="button" title="清空">×</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+
+    <div class="mastery-pill" id="masteryPill" title="点击任意节点可标记为已背熟">✅ 已背熟 <span id="masteryText">0/0</span></div>
+
+    <button class="tbtn standalone" id="darkBtn" type="button" title="切换护眼夜间模式">🌙</button>
+    <button class="tbtn standalone" id="fullBtn" type="button" title="全屏专注">⛶</button>
+  </div>
+
+  <div class="chapter-bar" id="chapterBar"></div>
+</header>
+
+<main id="stage">
+  <div id="viewport">
+    <svg id="edges-svg"></svg>
+    <div id="nodes-layer"></div>
+  </div>
+</main>
+
+<div class="zoom-controls">
+  <button class="zbtn" id="zoomOut" type="button" title="缩小">−</button>
+  <span class="zoom-pct" id="zoomPct" title="点击重置为 100%">100%</span>
+  <button class="zbtn" id="zoomIn" type="button" title="放大">+</button>
+  <div class="divider" style="height:16px"></div>
+  <button class="tbtn" id="fitBtn" type="button" style="padding:4px 8px">🎯 适应屏幕</button>
+</div>
+
+<div class="hint-bar">🖱️ 拖拽移动画布 · 滚轮缩放 · 点击节点看速记口诀 · 点击 +/- 折叠分支 · 双击空白适应全图</div>
+
+<aside class="detail-card" id="detailCard">
+  <div class="dc-head">
+    <div>
+      <div class="dc-crumb" id="dcCrumb"></div>
+      <div class="dc-title" id="dcTitle"></div>
+    </div>
+    <button class="dc-close" id="dcClose" type="button">×</button>
+  </div>
+  <div class="dc-body" id="dcBody"></div>
+  <div class="dc-actions">
+    <button class="dc-btn" id="dcMasterBtn" type="button">✅ 标记已背熟</button>
+    <button class="dc-btn" id="dcToggleChildren" type="button">📂 展开/折叠子分支</button>
+    <button class="dc-btn" id="dcFocusBtn" type="button">🎯 居中放大</button>
+  </div>
+</aside>
+
+<script>
+// ============================================================
+// 1. 全书完整知识树数据（严格覆盖第1/2/3/5/6/7/8章 + 考情防踩坑 + 5大经典案例）
+// ============================================================
+const MINDMAP_DATA = {
+  id: 'root',
+  label: '《战略管理》期末冲刺总图',
+  sub: '12月5日 · 100分 · 排除第4/9章 · 以课本为准',
+  note: '<strong>考前总策略：</strong>以<strong>第5章业务层战略</strong>为最高重点，搭配<strong>第2/3章分析工具（PESTPN/五力/价值链/VRIO/SWOT）</strong>，公司层战略按“<strong>第6章 > 第7章 > 第8章</strong>”越靠前越重要复习！遇到课本与PPT口径冲突，一律以<strong>课本为准</strong>。',
+  children: [
+    // ================= 左侧分支（基础与分析） =================
+    {
+      id: 'ch0',
+      side: 'left',
+      short: '📋 考情防踩坑',
+      color: '#475569',
+      label: '00 考情规则与防踩坑总纲',
+      tag: { type: 'trap', text: '必看' },
+      note: '<strong>100分分布：</strong>选择20分（10×2）+ 简答30分（3×10）+ 论述20分（1×20）+ 案例30分（3小问）。<br><strong>出题原则：</strong>以新教材为准，未讲的第4章、第9章及PPT独有补充不考；术语差异试卷括号并列，作答皆可。',
+      children: [
+        {
+          id: 'ch0-1',
+          label: '题型分值与复习优先级',
+          note: '简答题答出要点即可拿高分；20分论述题需充分展开+举例；30分案例题紧扣“理论模型+材料证据+对策”。',
+          children: [
+            { id: 'ch0-1-1', label: '选择20分(10×2) · 简答30分(3×10)' },
+            { id: 'ch0-1-2', label: '论述20分(1×20) · 案例30分(3小问)' },
+            { id: 'ch0-1-3', label: '优先级：第5章 🔥 > 第2/3章 > 第6 > 7 > 8章' },
+            { id: 'ch0-1-4', label: '不考：第4章、第9章、第8章PPT合作治理' }
+          ]
+        },
+        {
+          id: 'ch0-2',
+          label: '高频新旧口径防踩坑（以课本为准）',
+          tag: { type: 'trap', text: '避坑' },
+          note: '这是全书最容易在选择题丢分的10个新旧口径差异，考前务必过一遍！',
+          children: [
+            { id: 'ch0-2-1', label: '第1章：战略三特征=连续/一致/创新；新增制度基础观' },
+            { id: 'ch0-2-2', label: '第2章：外部4步+EFE矩阵；行业竞争8因素；战略生态网络' },
+            { id: 'ch0-2-3', label: '第3章：课本资源3大类（技术归无形、人力单列）；价值链支持活动含采购' },
+            { id: 'ch0-2-4', label: '第3章：SWOT产出是“策略”而非“战略”；称“核心专长”' },
+            { id: 'ch0-2-5', label: '第5章：低成本/高差异/聚焦；对手反应第2变量=参与者声誉' },
+            { id: 'ch0-2-6', label: '第6章：纵向一体化归入纵向行业多元化；总部3控制+BCG矩阵' },
+            { id: 'ch0-2-7', label: '第7章：公司层国际化仅3种（多国/全球/跨国，不含国际战略）' },
+            { id: 'ch0-2-8', label: '第8章：联盟含职能层+减少竞争联盟；新增8.3企业重组' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch1',
+      side: 'left',
+      short: '01 战略导论',
+      color: '#2563eb',
+      label: '第一章 战略管理导论',
+      tag: { type: 'star', text: '★★★★' },
+      note: '<strong>本章核心：</strong>明茨伯格5P、安索夫共同经营主线、愿景/使命/目标区分、<strong>战略三层次</strong>（最高频）、战略管理过程与绩效指标。',
+      children: [
+        {
+          id: 'ch1-1',
+          label: 'VUCA 环境四特征',
+          note: '记忆：V易变、U不确定、C复杂、A模糊；课本对应“经营环境动态化”。',
+          children: [
+            { id: 'ch1-1-1', label: 'V 易变性（动态性）：速度与创新成优势来源' },
+            { id: 'ch1-1-2', label: 'U 不确定性：趋势与结果难预料' },
+            { id: 'ch1-1-3', label: 'C 复杂性：因素多且错综交织' },
+            { id: 'ch1-1-4', label: 'A 模糊性：因果机制与路径难厘清' }
+          ]
+        },
+        {
+          id: 'ch1-2',
+          label: '什么是战略（三学派 + 内涵）',
+          tag: { type: 'star', text: '必考' },
+          note: '<strong>安索夫口诀：</strong>范围定范围，优势作保证，协同来挖潜，向量指方向。<br><strong>明茨伯格5P：</strong>别与营销4P混淆！',
+          children: [
+            { id: 'ch1-2-1', label: '安德鲁斯：目标、意图及主要方针计划的模式' },
+            { id: 'ch1-2-2', label: '明茨伯格 5P：计划Plan·计策Ploy·模式Pattern·定位Position·观念Perspective' },
+            { id: 'ch1-2-3', label: '安索夫共同经营主线：产品市场范围·竞争优势·协同作用·增长向量' },
+            { id: 'ch1-2-4', label: '战略七要素：目标·环境·资源能力·路径·行动·经济逻辑·差别化' },
+            { id: 'ch1-2-5', label: '战略本质三特征：连续性·一致性·创新性（PPT：集中性）' }
+          ]
+        },
+        {
+          id: 'ch1-3',
+          label: '愿景 · 使命 · 目标体系',
+          tag: { type: 'star', text: '高频简答' },
+          note: '<strong>必考细节：</strong>① 企业使命的制定与陈述是战略管理的<strong>起点和基础</strong>；② 期限越短，目标所含具体内容越多；③ 德鲁克：企业存在的目的是<strong>创造顾客</strong>，主要功能是<strong>营销和创新</strong>。',
+          children: [
+            { id: 'ch1-3-1', label: '愿景 Vision：去向何方？理想化蓝图与精神指引' },
+            { id: 'ch1-3-2', label: '使命 Mission：做什么/为谁做？存在理由（战略管理起点！）' },
+            { id: 'ch1-3-3', label: '目标 Objectives：战略目标(长期竞争力) vs 财务目标(短期生存血液)' },
+            { id: 'ch1-3-4', label: '德鲁克论断：目的=创造顾客；两大基本功能=营销+创新' }
+          ]
+        },
+        {
+          id: 'ch1-4',
+          label: '战略管理过程与双视角',
+          tag: { type: 'star', text: '必考' },
+          note: '孙子兵法“五事”映射：道(文化使命)、天(宏观环境)、地(行业定位)、将(管理者)、法(组织制度)。',
+          children: [
+            { id: 'ch1-4-1', label: '三大视角：I/O行业组织(外→内) · RBV资源基础(内→外) · 制度基础观' },
+            { id: 'ch1-4-2', label: '① 战略制定与选择：分析外(O/T)与内(S/W)→定使命目标与方案' },
+            { id: 'ch1-4-3', label: '② 战略实施(6抓手)：变革·结构·文化·计划预算·信息系统·考核激励' },
+            { id: 'ch1-4-4', label: '③ 战略评价与控制：审视内外变化调整 + 定期评估纠偏' }
+          ]
+        },
+        {
+          id: 'ch1-5',
+          label: '企业战略的三个层次',
+          tag: { type: 'hot', text: '最高频' },
+          note: '<strong>做题区分：</strong>“进入什么新行业”=公司层；“在某行业如何打败对手”=业务层；“怎么降采购成本/做广告”=职能层。单一业务企业中，公司层与业务层合二为一。',
+          children: [
+            { id: 'ch1-5-1', label: '公司总体战略(总部)：做什么业务 & 怎样发展业务（多元/一体/并购/国际）' },
+            { id: 'ch1-5-2', label: '业务层战略(事业部SBU)：特定市场如何获得持续竞争优势（低成本/差异/聚焦）' },
+            { id: 'ch1-5-3', label: '职能层战略(研发/生产/营销/财务/HR)：如何具体操作落地' }
+          ]
+        },
+        {
+          id: 'ch1-6',
+          label: '管理者 · 利益相关者 · 绩效',
+          note: '<strong>绩效4指标辨析：</strong>EVA扣除了全部资本成本；NPV看未来现金流折现；托宾q>1说明无形资产/核心能力获市场认可。',
+          children: [
+            { id: 'ch1-6-1', label: '战略管理者：五思维(超前/全局/权变/创新/人本) + 五能力' },
+            { id: 'ch1-6-2', label: '利益相关者三大市场：资本(股东) · 产品(顾客/供方) · 人力(员工)' },
+            { id: 'ch1-6-3', label: '绩效三状态：低于正常(劣势) · 正常(均势) · 高于正常(竞争优势)' },
+            { id: 'ch1-6-4', label: '绩效四指标：会计指标(ROA/ROE) · EVA · NPV · 托宾q比率' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch2',
+      side: 'left',
+      short: '02 外部环境',
+      color: '#0891b2',
+      label: '第二章 外部环境分析（知彼）',
+      tag: { type: 'star', text: '★★★★★ 必考工具' },
+      note: '<strong>案例第1问必考！</strong>外部环境分析解决“可以做什么”，识别机会(O)与威胁(T)。核心工具：<strong>PESTPN + 波特五力 + 战略群组</strong>。',
+      children: [
+        {
+          id: 'ch2-1',
+          label: '分析体系与四步骤（课本）',
+          note: '外部环境由远及近分三层：宏观环境 → 市场与行业环境 → 竞争与合作环境。',
+          children: [
+            { id: 'ch2-1-1', label: '课本四步骤：确认重要因素 → 确定关键因素 → 预测趋势 → 判断影响' },
+            { id: 'ch2-1-2', label: '定量工具：EFE 外部因素评价矩阵' },
+            { id: 'ch2-1-3', label: '市场环境四维度：市场结构 · 顾客需求 · 消费方式 · 商业模式' }
+          ]
+        },
+        {
+          id: 'ch2-2',
+          label: '宏观环境：PESTPN 六维框架',
+          tag: { type: 'star', text: '必背' },
+          note: '<strong>易混辨析：</strong>人口数量/老龄化比例/下沉市场规模=<strong>人口P</strong>；消费观念/国潮/生活方式=<strong>社会S</strong>；碳法规=<strong>政治P</strong>，气候/资源=<strong>自然N</strong>。',
+          children: [
+            { id: 'ch2-2-1', label: 'P 政治法律：税收·反垄断·环保法·产业政策·知识产权' },
+            { id: 'ch2-2-2', label: 'E 经济环境：GDP·利率·汇率·通胀·收入分配·消费能力' },
+            { id: 'ch2-2-3', label: 'S 社会文化：价值观·生活方式·消费观·文化自信/国潮' },
+            { id: 'ch2-2-4', label: 'T 技术环境：技术突破·扩散速度·产品折旧·技术标准' },
+            { id: 'ch2-2-5', label: 'P 人口环境：总量·地理分布(下沉)·年龄(老龄化/Z世代)·家庭规模' },
+            { id: 'ch2-2-6', label: 'N 自然环境：土地矿产·气候变化·能源供给·双碳约束' }
+          ]
+        },
+        {
+          id: 'ch2-3',
+          label: '行业结构：波特五力模型',
+          tag: { type: 'hot', text: '必考核心' },
+          note: '<strong>超高频防坑口诀：</strong>顺水流为前向，逆水流为后向！<br>→ 供应商向下打入本行业 = <strong>前向一体化</strong>；<br>→ 购买者向上打入本行业 = <strong>后向一体化</strong>。<br>进退壁垒：<strong>高进低退最理想，低进高退最糟糕！</strong>',
+          children: [
+            { id: 'ch2-3-1', label: '① 潜在进入者：5进入壁垒(规模/差异/资金/非规模成本/管制) + 预期报复' },
+            { id: 'ch2-3-2', label: '② 供应商议价：集中高·替代低·差异大·⚠️前向一体化·本业不重要' },
+            { id: 'ch2-3-3', label: '③ 购买者议价：集中高·标准化·占成本比高·盈利低·⚠️后向一体化' },
+            { id: 'ch2-3-4', label: '④ 替代品威胁：性价比吸引力·满意度·转换成本低（跨行业同需求）' },
+            { id: 'ch2-3-5', label: '⑤ 现有竞争：多且势均·高固定成本·同质化·增速慢·战略趋同·高退出壁垒' },
+            { id: 'ch2-3-6', label: '战略意义：防卫五力 + 改写竞争压力 → 判断行业盈利潜力' }
+          ]
+        },
+        {
+          id: 'ch2-4',
+          label: '战略群组与战略生态网络',
+          tag: { type: 'star', text: '高频重点' },
+          note: '同一群组内竞争最激烈，不同群组间存在<strong>移动壁垒</strong>。战略群组可帮助找直接对手、移动壁垒、市场空白点与KSF。',
+          children: [
+            { id: 'ch2-4-1', label: '群组识别3类变量：组织变量 · 营销产品特征 · 财务变量' },
+            { id: 'ch2-4-2', label: '选变量原则：选2-3个决定性变量，避免选所有公司都相同的变量' },
+            { id: 'ch2-4-3', label: '战略生态网络：沉淀核心专长 · 网络效应放大 · 资源互补共创' },
+            { id: 'ch2-4-4', label: '合作伙伴4维度：目标契合 · 资源互补 · 合作意愿 · 价值一致' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch3',
+      side: 'left',
+      short: '03 内部环境',
+      color: '#059669',
+      label: '第三章 内部环境分析（知己）',
+      tag: { type: 'star', text: '★★★★★ 必考工具' },
+      note: '<strong>本章核心：</strong>解决“能够做什么”，识别优势(S)与劣势(W)。必背三大工具：<strong>核心竞争力(树根模型) + 波特价值链 + VRIN/VRIO矩阵</strong>，并衔接SWOT。',
+      children: [
+        {
+          id: 'ch3-1',
+          label: '分析逻辑与路径依赖',
+          note: '视角从 I/O（由外而内）转向 <strong>RBV 资源基础观（由内而外）</strong>。路径依赖是双刃剑：既造就难模仿性，也可能引发“核心刚性”（如柯达/诺基亚）。',
+          children: [
+            { id: 'ch3-1-1', label: '四步逻辑链：历史 → 资源 → 能力 → 核心专长（核心能力）' },
+            { id: 'ch3-1-2', label: '路径依赖双刃剑：正面=难模仿积累 vs 负面=核心刚性/思维僵化' }
+          ]
+        },
+        {
+          id: 'ch3-2',
+          label: '企业资源与企业能力',
+          tag: { type: 'trap', text: '口径陷阱' },
+          note: '<strong>最高频选择题陷阱：</strong>课本表3-1将资源分为<strong>3大类</strong>：有形(实物/财务/组织)、无形(<strong>技术</strong>/声誉)、<strong>人力资源(单列)</strong>；PPT旧版归为2大类（技术归有形）。考试优先按课本！',
+          children: [
+            { id: 'ch3-2-1', label: '⚠️ 课本资源3大类：有形(实物/财务/组织) · 无形(技术/声誉) · 人力(单列)' },
+            { id: 'ch3-2-2', label: '资源 vs 能力：资源=静态存量(有什么牌)；能力=动态流量(怎么打牌)' },
+            { id: 'ch3-2-3', label: '企业能力分类：管理能力 · 经营能力 · 整合协同能力' },
+            { id: 'ch3-2-4', label: '动态能力三维度：感知(Sensing) · 捕捉(Seizing) · 重构(Reconfiguring)' }
+          ]
+        },
+        {
+          id: 'ch3-3',
+          label: '核心竞争力 / 核心专长',
+          tag: { type: 'hot', text: '必考核心' },
+          note: '<strong>大树模型（本田案例）：</strong>树根=发动机技术(核心能力) → 树干=各类发动机(核心产品) → 果实=汽车/摩托/割草机(最终产品)。<br><strong>课本新增：</strong>核心专长转化为核心障碍的2原因=环境剧变失效 + 组织惯性。',
+          children: [
+            { id: 'ch3-3-1', label: '四层理解：价值创造 · 跨市场跳板 · 组织内生不可买 · 越用越强(反折旧)' },
+            { id: 'ch3-3-2', label: '五大特征：价值性 · 稀缺性 · 难以模仿性 · 不可替代性 · 延展性' },
+            { id: 'ch3-3-3', label: '难模仿4机制：路径依赖 · 持久性 · 经济威慑 · 因果模糊性' },
+            { id: 'ch3-3-4', label: '大树层级：核心能力(根) → 核心产品(干) → 最终产品(果)' }
+          ]
+        },
+        {
+          id: 'ch3-4',
+          label: '波特价值链分析',
+          tag: { type: 'star', text: '必背' },
+          note: '<strong>易错点：</strong>① <strong>设备维修=生产经营</strong>，产品售后维修=客户服务；② 原材料入库=内部物流，成品送货=外部物流；③ 课本支持活动含<strong>采购管理</strong>(4项)，PPT仅列3项，简答务必写全4项！',
+          children: [
+            { id: 'ch3-4-1', label: '利润公式：利润 = 顾客愿付总价值 − 各项价值活动总成本' },
+            { id: 'ch3-4-2', label: '5项主要活动：内部物流 · 生产经营 · 外部物流 · 市场营销 · 客户服务' },
+            { id: 'ch3-4-3', label: '4项支持活动：企业基础设施 · 人力资源 · 技术研发 · ⚠️采购管理(课本含)' },
+            { id: 'ch3-4-4', label: '产业价值链(微笑曲线)：研发设计与品牌营销两端利润高，制造端薄' }
+          ]
+        },
+        {
+          id: 'ch3-5',
+          label: 'VRIN / VRIO 矩阵 + SWOT 衔接',
+          tag: { type: 'star', text: '案例必用' },
+          note: '<strong>口诀记忆VRIO判定：</strong>无V劣势，有V无R均势，VR有I无暂时，VRI有O无未充分，VRIO全有才持续！<br><strong>避坑：</strong>课本强调SWOT产出的是应对环境变化的<strong>“策略”而非“战略”</strong>。',
+          children: [
+            { id: 'ch3-5-1', label: 'V否→劣势 | V是R否→均势 | VR是I否→暂时优势' },
+            { id: 'ch3-5-2', label: 'VRI是N/O否→未充分利用 | VRIN/VRIO全满足→持续竞争优势' },
+            { id: 'ch3-5-3', label: '联合应用：价值链分解 → VRIN筛选 → 对标对手 → 导出SWOT' },
+            { id: 'ch3-5-4', label: 'SWOT四策略 ⚠️：SO增长 · WO扭转 · ST防御多元 · WT紧缩（是策略非战略）' }
+          ]
+        }
+      ]
+    },
+
+    // ================= 右侧分支（核心战略与案例） =================
+    {
+      id: 'ch5',
+      side: 'right',
+      short: '🔥 05 业务战略(核心)',
+      color: '#dc2626',
+      label: '第五章 业务层战略（最高重点！）',
+      tag: { type: 'hot', text: '🔥 最高重点' },
+      note: '<strong>老师点名命题重中之重！</strong>涵盖：低成本定位(成本领先)、高差异定位(差异化)、聚焦战略、独特性定位(蓝海ERRC)、整合性定位(伊甸园/夹在中间)、动态竞争战略与课堂讨论题。',
+      children: [
+        {
+          id: 'ch5-1',
+          label: '概述 · 适用范围 · 波特二维矩阵',
+          note: '业务层战略解决“在特定业务中如何竞争获胜”。四大特点：聚焦特定业务、顾客+竞争双导向、动态构建优势、决策行动一致。',
+          children: [
+            { id: 'ch5-1-1', label: '适用3范围：单一业务(100%) · 主导业务(>95%) · 集团事业部(SBU)' },
+            { id: 'ch5-1-2', label: '广泛市场：低成本定位(成本领先) vs 高差异定位(产品差异化)' },
+            { id: 'ch5-1-3', label: '狭窄市场：成本领先聚焦 vs 差异化聚焦' }
+          ]
+        },
+        {
+          id: 'ch5-2',
+          label: '低成本定位（成本领先战略）',
+          tag: { type: 'hot', text: '必考大题' },
+          note: '<strong>经典误区：</strong>成本领先 ≠ 低质量 + 最低价！必须严控基础质量底线，靠全链路低成本既可低价抢份额，也可按行价赚超额利润。<br><strong>代表案例：</strong>蜜雪冰城（自建工厂+冷链+爆款SKU）、AI电商赋能、格兰仕。',
+          children: [
+            { id: 'ch5-2-1', label: '定位：大众价格敏感群 · 标准化产品 · 严控基础质量底线' },
+            { id: 'ch5-2-2', label: '5大降本领域：生产物流 · 营销研发 · 供应链采购 · 运营行政 · 数字化AI' },
+            { id: 'ch5-2-3', label: '2条获取路径：价值链各环节控本(规模/学习曲线) + 价值链再造(从零革新)' },
+            { id: 'ch5-2-4', label: '3大优势：高进入壁垒 · 价格战生存韧性 · 产业链议价主动权' },
+            { id: 'ch5-2-5', label: '3大风险：需求洞察偏差 · 技术迭代冲击 · 模式易被模仿' },
+            { id: 'ch5-2-6', label: '组织保障：简单精炼(集权) · 正式严格量化控制 · 围绕降本激励' }
+          ]
+        },
+        {
+          id: 'ch5-3',
+          label: '高差异定位（产品差异化战略）',
+          tag: { type: 'hot', text: '必考大题' },
+          note: '<strong>核心前提：</strong>顾客愿意支付的溢价 > 创造差异化的额外成本！差异化不限于产品性能，价值链每一环都可创造。<br><strong>代表案例：</strong>苹果、华为、星巴克(“第三空间”)、戴森、海底捞。',
+          children: [
+            { id: 'ch5-3-1', label: '定位：价格不敏感/重体验客群 · 独特价值换品牌溢价' },
+            { id: 'ch5-3-2', label: '7大领域：市场洞察·营销概念·全面质量·硬核研发·人才·数字化·绿色低碳' },
+            { id: 'ch5-3-3', label: '3大优势：高进入壁垒 · 高顾客忠诚(低价格敏感) · 强成本消化能力' },
+            { id: 'ch5-3-4', label: '4大风险：定价过高 · 差异失效(全员标新) · 被模仿平替 · 规模扩大困难' },
+            { id: 'ch5-3-5', label: '组织保障：打破部门墙跨职能协作 · 柔性控制 · 鼓励创新容忍失败' }
+          ]
+        },
+        {
+          id: 'ch5-4',
+          label: '聚焦战略（集中化战略）',
+          tag: { type: 'star', text: '必背' },
+          note: '<strong>总体原则：</strong>选择竞争对手最薄弱、最不易受替代品冲击的细分市场。极适合中小企业在“内卷”中突围成为“隐形冠军/小巨人”。',
+          children: [
+            { id: 'ch5-4-1', label: '2细分：成本领先聚焦(春秋航空) vs 差异化聚焦(法拉利/始祖鸟/泡泡玛特)' },
+            { id: 'ch5-4-2', label: '3实施条件：无同行同类聚焦 · 细分市场有容量/成长/利润 · 自身资源有限' },
+            { id: 'ch5-4-3', label: '3优点：专业化高 · 生产营销管理简单 · 易成细分“小型巨人”' },
+            { id: 'ch5-4-4', label: '3风险：规模不足致高成本 · 聚焦基础消失 · 巨头包抄或“再细分”' }
+          ]
+        },
+        {
+          id: 'ch5-5',
+          label: '独特性定位（蓝海）& 整合性定位',
+          tag: { type: 'star', text: '高频论述' },
+          note: '<strong>蓝海 ERRC 案例（瑞幸）：</strong>剔除大堂食、减少门店面积与人工、增加网点密度与爆款风味、创造数字化高性价比现磨咖啡。<br><strong>整合性定位（伊甸园）：</strong>绝非简单叠加（否则“夹在中间”两头不讨好），需靠模块化/柔性制造/TQM/数字化实现（例：丰田、优衣库、宜家）。',
+          children: [
+            { id: 'ch5-5-1', label: '独特性定位(蓝海)：打破低成本/高差异二元对立，重构价值曲线' },
+            { id: 'ch5-5-2', label: 'ERRC四步动作：剔除(E) · 减少(R) · 增加(R) · 创造(C)' },
+            { id: 'ch5-5-3', label: '整合性定位(伊甸园)：靠柔性制造/模块化/TQM/数字化双赢（课本：相克分立/相生集权）' },
+            { id: 'ch5-5-4', label: '⚠️ 夹在中间陷阱：能力不足强行叠加 → 组织冲突、两头不讨好' }
+          ]
+        },
+        {
+          id: 'ch5-6',
+          label: '动态竞争战略',
+          tag: { type: 'trap', text: '口径注意' },
+          note: '<strong>课本 vs PPT 差异：</strong>预测对手反应第2变量，课本称<strong>“参与者的声誉”</strong>，PPT称“市场信号的传递”，简答题优先按课本写！',
+          children: [
+            { id: 'ch5-6-1', label: '4特点：高强度高速度 · 战略互动 · 优势暂时性 · 创新速度为核心' },
+            { id: 'ch5-6-2', label: '预测对手反应4变量：行为性质(战术快反/战略猛反) · ⚠️参与者声誉 · 市场依赖度 · 资源可利用度' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch6',
+      side: 'right',
+      short: '06 纵向与多元化',
+      color: '#ea580c',
+      label: '第六章 公司层战略：纵向一体化与多元化',
+      tag: { type: 'star', text: '★★★★ 靠前重点' },
+      note: '<strong>公司层第一优先级！</strong>公司层三大边界（产业/产品/地域）+ 三大手段（内部创业/并购/联盟）。课本已将纵向一体化归入“纵向行业多元化”。',
+      children: [
+        {
+          id: 'ch6-1',
+          label: '纵向一体化（上下游延伸）',
+          tag: { type: 'star', text: '必考理论' },
+          note: '<strong>科斯边界法则：</strong>资产专用性 K < K* 选外包（市场买）；<strong>K > K* 选纵向一体化（自制）</strong>。<br><strong>经典案例：</strong>钢铁热送（降生产成本）、比亚迪自研电池/芯片/滚装船（避断供与机会主义）。',
+          children: [
+            { id: 'ch6-1-1', label: '方向：后向(向上游原料/部件) vs 前向(向下游渠道/零售)' },
+            { id: 'ch6-1-2', label: '3大理论：机会主义威胁(Williamson高专用性+不确定) · 交易费用(Coase) · 降生产成本' },
+            { id: 'ch6-1-3', label: '程度公式：(增加值 − 税前利润) ÷ (销售额 − 税前利润)' },
+            { id: 'ch6-1-4', label: '5大利益：经济性(5细项) · 缓供需 · 抵攻击 · 价格歧视 · 满足专用投资' },
+            { id: 'ch6-1-5', label: '8大风险：移动壁垒·高经营杠杆·失灵活·高退出壁垒·大资本·难平衡·难管理·断外部创新' },
+            { id: 'ch6-1-6', label: '组织管控：U型职能制(高度集权)；破冲突5手段(任务小组/预算/管委会/制行分离/整体薪酬)' }
+          ]
+        },
+        {
+          id: 'ch6-2',
+          label: '多元化分类与测度方法',
+          tag: { type: 'hot', text: '必考选择' },
+          note: '<strong>赖利-鲁迈特必背数字：</strong>95%以上=单一；70%-95%=主导；<70%分相关约束/相关联系/不相关。<br><strong>SIC规则：</strong>同4位专业化，同2位跨4位相关，跨2位不相关。',
+          children: [
+            { id: 'ch6-2-1', label: '按关联度：相关(纵向/共享) · 不相关 · 混合' },
+            { id: 'ch6-2-2', label: '安索夫分类：横向 · 纵向 · 同心(技术/市场) · 复合(不相关)' },
+            { id: 'ch6-2-3', label: '赖利-鲁迈特(阈值★)：单一(>95%) · 主导(70-95%) · 相关约束/联系/不相关(<70%)' },
+            { id: 'ch6-2-4', label: '测度：SIC码(2位/4位) · HHI指数 ΣSi²（多元指数 D=1−ΣPi²）' }
+          ]
+        },
+        {
+          id: 'ch6-3',
+          label: '多元化的动因与正负面效应',
+          tag: { type: 'star', text: '高频简答' },
+          note: '<strong>必考辨析：</strong>① 规模经济=单品产量增大；<strong>范围经济=产品种类增多</strong> C(ΣXi) < ΣC(Xi)；② 多元化只能分散<strong>非系统风险</strong>，无法消除宏观系统风险！',
+          children: [
+            { id: 'ch6-3-1', label: '外部动因(5)：市场势力(交叉补贴/共同克制/互惠购买)·范围经济·避衰退·节税·反垄断' },
+            { id: 'ch6-3-2', label: '内部动因(5理论)：资源剩余 · 分散风险 · 交易成本 · 目标差距 · ⚠️委托代理私利' },
+            { id: 'ch6-3-3', label: '5正面效应：内部优势 · 协同(1+1>2) · 范围经济 · 分散非系统风险 · 信息优势' },
+            { id: 'ch6-3-4', label: '5负面效应：X非效率(官僚) · 过度投资 · 跨行业补贴 · 信息不对称 · 主业不突出' }
+          ]
+        },
+        {
+          id: 'ch6-4',
+          label: '组织结构匹配 · 业务矩阵 · 归核化',
+          tag: { type: 'star', text: '必考对应' },
+          note: '<strong>记忆金句：</strong>适度多元化 = <strong>鸡蛋、母鸡、篮子</strong>（养好下蛋的“母鸡”=主业）；三大权衡 = <strong>协同、效率、风险</strong>；绩效与多元化呈<strong>倒“U”型曲线</strong>。',
+          children: [
+            { id: 'ch6-4-1', label: 'M型事业部匹配★：相关→合作型 · 不相关→竞争型 · 混合→SBU结构' },
+            { id: 'ch6-4-2', label: '总部管控：课本3控制(战略/财务/混合)+BCG矩阵；PPT 4模式(组合/重构/能力转移/资源共享)' },
+            { id: 'ch6-4-3', label: '业务选择矩阵(能够做×可以做)：高高=核心 · 高低=现金流 · 低高=⚠️陷阱 · 低低=包袱' },
+            { id: 'ch6-4-4', label: '归核化 & 倒U型：适度相关多元化绩效最高；剥离包袱与陷阱，突出主业' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch7',
+      side: 'right',
+      short: '07 国际化战略',
+      color: '#7c3aed',
+      label: '第七章 国际化战略',
+      tag: { type: 'star', text: '★★★☆ 重点掌握' },
+      note: '<strong>本章最高频：</strong>波特钻石模型4要素、五种进入模式对比、<strong>三种公司层国际化战略及其组织结构匹配</strong>！',
+      children: [
+        {
+          id: 'ch7-1',
+          label: '演进三阶段 · 全球价值链(GVC)',
+          note: '课本新知：全球价值链升级路径 OEA(组装) → OEM(代工) → ODM(设计制造) → OBM(自有品牌)。',
+          children: [
+            { id: 'ch7-1-1', label: '3阶段：初级(出口/国内思维) → 高级(FDI/国际导向) → 超级(全球整合/跨国思维)' },
+            { id: 'ch7-1-2', label: 'GVC两驱动：生产者驱动(汽车/芯片) vs 购买者驱动(服装/零售)' },
+            { id: 'ch7-1-3', label: '升级路径：OEA → OEM → ODM → OBM' }
+          ]
+        },
+        {
+          id: 'ch7-2',
+          label: '国际化动因与三大风险',
+          note: '中国/后发企业出海特别强调两项<strong>新兴动因</strong>：能力升级（向标杆学习）+ 价值重构（抢占品牌/技术战略资产，如吉利并购沃尔沃）。',
+          children: [
+            { id: 'ch7-2-1', label: '传统动因(4)：寻资源 · 寻市场 · 寻效率 · 全球战略' },
+            { id: 'ch7-2-2', label: '新兴动因(2)：能力升级(向标杆学) · 价值重构(抢战略资产)' },
+            { id: 'ch7-2-3', label: '三大风险：政治风险(TikTok) · 经济风险(汇率/通胀) · 经营风险(跨文化)' }
+          ]
+        },
+        {
+          id: 'ch7-3',
+          label: '国际化优势：钻石模型 + FSA',
+          tag: { type: 'star', text: '高频简答' },
+          note: '<strong>波特钻石模型：</strong>4大核心要素相互强化 + 2个外部辅助变量（政府、机遇）。',
+          children: [
+            { id: 'ch7-3-1', label: '国家特定优势(钻石4要素)：生产要素 · 需求要素 · 关联辅助行业 · 企业战略结构与竞争' },
+            { id: 'ch7-3-2', label: '企业特定优势(FSA)：技术(含管理) · 品牌/消费者认同 · 市场能力 · 投入/管理优势' }
+          ]
+        },
+        {
+          id: 'ch7-4',
+          label: '五大海外进入模式对比',
+          tag: { type: 'star', text: '必背对比' },
+          note: '<strong>规律：</strong>从1到5，<strong>资源投入、风险、控制力依次由低到高</strong>！<br>跨国并购 vs 全资绿地：要快选并购（难整合），要保密选绿地（周期长）。',
+          children: [
+            { id: 'ch7-4-1', label: '① 出口(低/低/低)：起步简单灵活，受关税与运费制约' },
+            { id: 'ch7-4-2', label: '② 许可/特许(低/低/低)：轻资产快扩，易培养对手、难控品质' },
+            { id: 'ch7-4-3', label: '③ 战略联盟(中/中/中)：资源互补借渠道，协调成本高易冲突' },
+            { id: 'ch7-4-4', label: '④ 跨国并购(高/高/高)：进入最快获现成资产，文化整合难失败率高' },
+            { id: 'ch7-4-5', label: '⑤ 全资子公司/绿地(高/高/高)：完全控制保密强，周期长风险独担' }
+          ]
+        },
+        {
+          id: 'ch7-5',
+          label: '国际化战略类型与组织匹配',
+          tag: { type: 'hot', text: '本章核心' },
+          note: '<strong>终极必背口诀：</strong>“<strong>多国看区域(分权)，全球看产品(集权)，跨国用矩阵(双汇报)</strong>”！<br>⚠️ 课本公司层仅划3种，不含传统“国际战略”。',
+          children: [
+            { id: 'ch7-5-1', label: '业务层3种：国际低成本(宜家) · 国际高差异(苹果) · 国际聚焦(意瓷砖)' },
+            { id: 'ch7-5-2', label: '多国化(高本地·低整合) → 全球区域事业部制(分权 · 雀巢)' },
+            { id: 'ch7-5-3', label: '全球化(低本地·高整合) → 全球产品事业部制(集权 · 微软)' },
+            { id: 'ch7-5-4', label: '跨国化(高本地·高整合) → 全球矩阵结构(双重汇报 · 宝洁)' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch8',
+      side: 'right',
+      short: '08 战略推进方式',
+      color: '#0d9488',
+      label: '第八章 企业战略的推进方式',
+      tag: { type: 'trap', text: '聚焦教材主干' },
+      note: '<strong>老师划重点：</strong>只考教材主干（战略联盟、兼并收购、企业重组）；PPT补充的“合作问题及治理(3C/六环节)”课本没有故<strong>不考</strong>！',
+      children: [
+        {
+          id: 'ch8-1',
+          label: '8.1 企业战略联盟',
+          tag: { type: 'star', text: '高频选择/简答' },
+          note: '战略联盟 vs 合谋：联盟是资源互补（产出↑价格↓），合谋是限产提价（产出↓价格↑）。案例：华为×赛力斯、京东×沃尔玛。',
+          children: [
+            { id: 'ch8-1-1', label: '3特征：长期性 · 重大性 · 非垄断性（保持独立法人）' },
+            { id: 'ch8-1-2', label: '3形式★：合资JV(50:50最紧) · 交叉持股(非对等) · 非产权契约(外购/特许/合研，最灵活)' },
+            { id: 'ch8-1-3', label: '动因(3市场)：静态准入 · 动态创新 · 标准互补规模' },
+            { id: 'ch8-1-4', label: '3层次：公司层(多元/协同/特许) · 业务层(互补/竞争反应/降险/减少竞争) · 职能层' },
+            { id: 'ch8-1-5', label: '4大风险：目的冲突 · 合同不完全 · 文化管理冲突 · 投入不对等机会主义' }
+          ]
+        },
+        {
+          id: 'ch8-2',
+          label: '8.2 兼并收购（M&A）',
+          tag: { type: 'star', text: '高频重点' },
+          note: '<strong>德鲁克并购五原则</strong>极易出简答/多选：互利共赢、核心驱动、尊重差异、一年内管理赋能、首年激励共进。',
+          children: [
+            { id: 'ch8-2-1', label: '兼并(平等合一，原法人消) vs 收购(买权控制，目标法人常存)' },
+            { id: 'ch8-2-2', label: '4大类型★：横向(同行扩份额) · 纵向(上下游) · 混合(跨界) · 跨国(技术/资源驱动)' },
+            { id: 'ch8-2-3', label: '5大动因：破壁垒 · 速切入 · 扩影响力 · 速迭代 · 平滑多元化' },
+            { id: 'ch8-2-4', label: '有效并购5策略：重文化评价 · 争友好 · 留缓冲 · 己所不欲勿施于人 · 戒并购成瘾' },
+            { id: 'ch8-2-5', label: '德鲁克五原则★：互利共赢 · 核心驱动 · 尊重差异 · 1年管理赋能 · 首年激励共进' }
+          ]
+        },
+        {
+          id: 'ch8-3',
+          label: '8.3 企业重组（课本新增）',
+          note: '以收缩或整顿为目的，优化配置。案例：商汤科技“1+X”重组、IBM分拆Kyndryl、Meta裁员。',
+          children: [
+            { id: 'ch8-3-1', label: '人员重组(裁员)：短期止血降本，风险=核心人才流失、伤创新' },
+            { id: 'ch8-3-2', label: '组织重组：调架构权责、破部门壁垒（南北船合并/微软AI整合）' },
+            { id: 'ch8-3-3', label: '业务重组：剥离非核心、归核聚焦（TCL/IBM分拆）' },
+            { id: 'ch8-3-4', label: '有效重组5策略：审时度势 · 主动求变 · 灵活节奏 · 软硬兼施重“软件” · 以人为本' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ch9',
+      side: 'right',
+      short: '💼 5大经典案例',
+      color: '#db2777',
+      label: '经典案例速查库（30分大题弹药）',
+      tag: { type: 'hot', text: '30分实战' },
+      note: '<strong>30分案例答题4步模板：</strong>① 先看题目锁定理论模型 → ② 带着模型圈画材料证据 → ③ “总(结论)—分(理论+材料证据)—总(对策)”三段式作答 → ④ 终检新旧口径不踩坑！',
+      children: [
+        {
+          id: 'ch9-1',
+          label: '格兰仕二次创业',
+          note: '关联：第5章(成本领先→差异化转型) + 第6章(同心相关多元化) + 组织演变(集权→分权→再集权)。',
+          children: [
+            { id: 'ch9-1-1', label: '微波炉极致成本领先 → 向光波炉/白电同心相关多元化跃迁' }
+          ]
+        },
+        {
+          id: 'ch9-2',
+          label: '携程入侵传统旅游业',
+          note: '关联：第2章(波特五力) + 第3章(价值链重构)。',
+          children: [
+            { id: 'ch9-2-1', label: '五力：机票酒店极度分散高毛利完胜书店建材；难复制医疗/教育/地产' }
+          ]
+        },
+        {
+          id: 'ch9-3',
+          label: 'DeepSeek 入局空调（美的）',
+          note: '关联：第2章(PEST) + 第3章(VRIO检验) + 第5章(差异化+聚焦差异化)。',
+          children: [
+            { id: 'ch9-3-1', label: 'AI技术赋能传统家电：PEST外部拉动 + VRIO核心能力 + 双轮差异化' }
+          ]
+        },
+        {
+          id: 'ch9-4',
+          label: '乐视的前世今生（反面教材）',
+          note: '关联：第6章(盲目高度不相关多元化、陷阱业务、跨行业补贴、倒U型右端崩塌)。',
+          children: [
+            { id: 'ch9-4-1', label: '七大生态跨界陷阱业务 → 跨行业抽血补贴 → 资金链断裂 → 需归核化' }
+          ]
+        },
+        {
+          id: 'ch9-5',
+          label: '吉利并购沃尔沃十年发展',
+          note: '关联：第7章(新兴动因·抢战略资产) + 第8章(跨国并购整合·打破七七定律 + 战略联盟)。',
+          children: [
+            { id: 'ch9-5-1', label: '蛇吞象获核心技术品牌；“吉利是吉利，沃尔沃是沃尔沃”尊重独立破整合魔咒' }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// 2. 状态管理与预处理
+// ============================================================
+const STORAGE_MASTERED = 'strategy_mm_mastered_v1';
+const STORAGE_DARK = 'strategy_mm_dark_v1';
+
+let state = {
+  layout: 'balanced', // 'balanced' | 'right'
+  recallMode: false,
+  darkMode: false,
+  selectedId: null,
+  activeChapterId: 'all',
+  searchQuery: '',
+  searchHits: new Set(),
+  collapsed: new Set(),
+  revealed: new Set(),
+  mastered: new Set(),
+  scale: 1,
+  tx: 0,
+  ty: 0
+};
+
+const nodeMap = new Map();
+const parentMap = new Map();
+const chapterMap = new Map();
+
+function indexTree(node, parent = null, level = 0, chapter = null) {
+  node._level = level;
+  node._parent = parent;
+  node._chapter = level === 1 ? node : chapter;
+  node._color = level === 0 ? '#1e293b' : (level === 1 ? node.color : node._chapter.color);
+  node._isLeaf = !node.children || node.children.length === 0;
+  nodeMap.set(node.id, node);
+  if (parent) parentMap.set(node.id, parent);
+  if (level === 1) chapterMap.set(node.id, node);
+  if (node.children) {
+    node.children.forEach(c => indexTree(c, node, level + 1, node._chapter));
+  }
+}
+indexTree(MINDMAP_DATA);
+
+// Default initial view: expand level 0 & 1 (show level 2 skeleton clearly without overwhelm)
+// Actually let's expand Ch 5 (the #1 exam priority!) to level 3, and others to level 2 so it looks gorgeous & immediately useful!
+function setExpandDepth(maxVisibleLevel) {
+  state.collapsed.clear();
+  nodeMap.forEach(n => {
+    if (!n._isLeaf && n._level >= maxVisibleLevel) {
+      state.collapsed.add(n.id);
+    }
+  });
+}
+
+// Load saved mastery & dark mode
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '[]');
+  saved.forEach(id => state.mastered.add(id));
+  if (localStorage.getItem(STORAGE_DARK) === 'true') {
+    state.darkMode = true;
+    document.body.classList.add('dark');
+  }
+} catch {}
+
+// Start at Level 2 skeleton (clean, intuitive XMind overview!)
+setExpandDepth(2);
+
+function countDescendants(node) {
+  if (!node.children || !node.children.length) return 0;
+  let sum = 0;
+  for (const c of node.children) {
+    sum += 1 + countDescendants(c);
+  }
+  return sum;
+}
+
+// ============================================================
+// 3. 构建顶部章节快捷跳转条
+// ============================================================
+const chapterBar = document.getElementById('chapterBar');
+function buildChapterBar() {
+  chapterBar.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'ch-pill active';
+  allBtn.dataset.ch = 'all';
+  allBtn.style.background = '#1e293b';
+  allBtn.innerHTML = '🗺️ 全书全景';
+  allBtn.addEventListener('click', () => {
+    state.activeChapterId = 'all';
+    updateChapterBarUI();
+    fitToScreen(true);
+  });
+  chapterBar.appendChild(allBtn);
+
+  MINDMAP_DATA.children.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ch-pill';
+    btn.dataset.ch = ch.id;
+    btn.innerHTML = `<span class="ch-dot" style="background:${ch.color}"></span>${ch.short}`;
+    btn.addEventListener('click', () => focusChapter(ch.id));
+    chapterBar.appendChild(btn);
+  });
+}
+
+function updateChapterBarUI() {
+  chapterBar.querySelectorAll('.ch-pill').forEach(btn => {
+    const isAct = btn.dataset.ch === state.activeChapterId;
+    btn.classList.toggle('active', isAct);
+    if (isAct) {
+      const ch = chapterMap.get(btn.dataset.ch);
+      btn.style.background = ch ? ch.color : '#1e293b';
+    } else {
+      btn.style.background = '';
+    }
+  });
+}
+
+function focusChapter(chId) {
+  state.activeChapterId = chId;
+  updateChapterBarUI();
+  const ch = chapterMap.get(chId);
+  if (!ch) return;
+  // Expand this chapter and all its level-2 branches so user immediately sees every point in this chapter!
+  state.collapsed.delete('root');
+  state.collapsed.delete(ch.id);
+  if (ch.children) {
+    ch.children.forEach(c => state.collapsed.delete(c.id));
+  }
+  render();
+  fitSubtree(ch, true);
+  selectNode(ch.id, false);
+}
+
+// ============================================================
+// 4. 测量与 XMind 树形排版算法
+// ============================================================
+const stage = document.getElementById('stage');
+const viewport = document.getElementById('viewport');
+const edgesSvg = document.getElementById('edges-svg');
+const nodesLayer = document.getElementById('nodes-layer');
+
+const GAP_X = [64, 52, 42, 36]; // horizontal spacing per level
+const GAP_Y = [22, 14, 9, 8];   // vertical sibling spacing per level
+
+function isVisible(node) {
+  let p = node._parent;
+  while (p) {
+    if (state.collapsed.has(p.id)) return false;
+    p = p._parent;
+  }
+  return true;
+}
+
+function buildNodeEl(node, dir) {
+  const el = document.createElement('div');
+  el.className = `mm-node lvl-${Math.min(node._level, 4)}`;
+  if (node._isLeaf) el.classList.add('is-leaf');
+  if (state.selectedId === node.id) el.classList.add('selected');
+  if (state.mastered.has(node.id)) el.classList.add('mastered');
+  if (state.revealed.has(node.id)) el.classList.add('revealed');
+  if (state.searchHits.size > 0) {
+    if (state.searchHits.has(node.id)) el.classList.add('search-hit');
+    else el.classList.add('dimmed');
+  }
+
+  el.dataset.id = node.id;
+  el.style.setProperty('--branch-color', node._color);
+  if (node._level === 1) {
+    el.style.background = `linear-gradient(135deg, ${node._color}, color-mix(in srgb, ${node._color} 82%, #000))`;
+  }
+
+  let html = '';
+  if (state.mastered.has(node.id)) {
+    html += `<span class="mastered-badge" title="已背熟">✓</span>`;
+  }
+  if (node._level === 0) {
+    html += `<div><div class="node-label">${node.label}</div><span class="node-sub">${node.sub}</span></div>`;
+  } else {
+    html += `<span class="node-label">${node.label}</span>`;
+  }
+  if (node.tag) {
+    html += `<span class="ntag ${node.tag.type}">${node.tag.text}</span>`;
+  }
+  el.innerHTML = html;
+
+  // Expand/collapse toggle button for non-leaf nodes (except root)
+  if (!node._isLeaf && node._level > 0) {
+    const isCol = state.collapsed.has(node.id);
+    const tgl = document.createElement('button');
+    tgl.type = 'button';
+    tgl.className = `mm-toggle ${dir === -1 ? 'left' : 'right'} ${isCol ? 'collapsed' : ''}`;
+    tgl.textContent = isCol ? String(node.children.length) : '−';
+    tgl.title = isCol ? `展开 (${countDescendants(node)} 项)` : '折叠此分支';
+    tgl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCollapse(node.id);
+    });
+    el.appendChild(tgl);
+  }
+
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (state.recallMode && node._isLeaf) {
+      if (state.revealed.has(node.id)) state.revealed.delete(node.id);
+      else state.revealed.add(node.id);
+      el.classList.toggle('revealed', state.revealed.has(node.id));
+    }
+    selectNode(node.id, true);
+  });
+
+  el.addEventListener('dblclick', (e) => {
+    e.stopPropagation();
+    if (!node._isLeaf && node._level > 0) toggleCollapse(node.id);
+  });
+
+  return el;
+}
+
+function toggleCollapse(id) {
+  if (state.collapsed.has(id)) state.collapsed.delete(id);
+  else state.collapsed.add(id);
+  render();
+}
+
+function layoutSubtree(node, dir) {
+  const isCol = state.collapsed.has(node.id);
+  const children = (!isCol && node.children) ? node.children : [];
+  if (children.length === 0) {
+    node._subH = node._h;
+    return;
+  }
+  const gapY = GAP_Y[Math.min(node._level, GAP_Y.length - 1)];
+  let totalH = 0;
+  children.forEach((c, idx) => {
+    layoutSubtree(c, dir);
+    totalH += c._subH;
+    if (idx > 0) totalH += gapY;
+  });
+  node._subH = Math.max(node._h, totalH);
+}
+
+function positionSubtree(node, x, centerY, dir) {
+  node._dir = dir;
+  node._y = centerY - node._h / 2;
+  node._x = dir === 1 ? x : (x - node._w);
+
+  const isCol = state.collapsed.has(node.id);
+  const children = (!isCol && node.children) ? node.children : [];
+  if (children.length === 0) return;
+
+  const gapX = GAP_X[Math.min(node._level, GAP_X.length - 1)];
+  const gapY = GAP_Y[Math.min(node._level, GAP_Y.length - 1)];
+  let totalH = 0;
+  children.forEach((c, idx) => {
+    totalH += c._subH;
+    if (idx > 0) totalH += gapY;
+  });
+
+  let curY = centerY - totalH / 2;
+  const childAnchorX = dir === 1 ? (node._x + node._w + gapX) : (node._x - gapX);
+
+  children.forEach(c => {
+    const childCenterY = curY + c._subH / 2;
+    positionSubtree(c, childAnchorX, childCenterY, dir);
+    curY += c._subH + gapY;
+  });
+}
+
+function render() {
+  nodesLayer.innerHTML = '';
+  edgesSvg.innerHTML = '';
+
+  const visibleNodes = [];
+
+  function collect(node, dir) {
+    visibleNodes.push({ node, dir });
+    if (!state.collapsed.has(node.id) && node.children) {
+      node.children.forEach(c => {
+        const cDir = (node._level === 0)
+          ? (state.layout === 'right' ? 1 : (c.side === 'left' ? -1 : 1))
+          : dir;
+        collect(c, cDir);
+      });
+    }
+  }
+  collect(MINDMAP_DATA, 1);
+
+  // 1. Mount DOM elements to measure exact width & height
+  const domMap = new Map();
+  visibleNodes.forEach(({ node, dir }) => {
+    const el = buildNodeEl(node, dir);
+    el.style.left = '0px';
+    el.style.top = '0px';
+    nodesLayer.appendChild(el);
+    domMap.set(node.id, el);
+  });
+
+  visibleNodes.forEach(({ node }) => {
+    const el = domMap.get(node.id);
+    node._w = el.offsetWidth;
+    node._h = el.offsetHeight;
+  });
+
+  // 2. Compute layout coordinates
+  const root = MINDMAP_DATA;
+  root._x = -root._w / 2;
+  root._y = -root._h / 2;
+  root._dir = 0;
+
+  const rightKids = [];
+  const leftKids = [];
+  if (!state.collapsed.has(root.id) && root.children) {
+    root.children.forEach(c => {
+      if (state.layout === 'right' || c.side !== 'left') rightKids.push(c);
+      else leftKids.push(c);
+    });
+  }
+
+  function layoutSide(kids, dir) {
+    if (!kids.length) return;
+    kids.forEach(k => layoutSubtree(k, dir));
+    const gapY = GAP_Y[0];
+    let totalH = 0;
+    kids.forEach((k, i) => {
+      totalH += k._subH;
+      if (i > 0) totalH += gapY;
+    });
+    let curY = -totalH / 2;
+    const startX = dir === 1 ? (root._x + root._w + GAP_X[0]) : (root._x - GAP_X[0]);
+    kids.forEach(k => {
+      positionSubtree(k, startX, curY + k._subH / 2, dir);
+      curY += k._subH + gapY;
+    });
+  }
+
+  layoutSide(rightKids, 1);
+  layoutSide(leftKids, -1);
+
+  // 3. Apply positions to DOM
+  visibleNodes.forEach(({ node }) => {
+    const el = domMap.get(node.id);
+    el.style.left = `${Math.round(node._x)}px`;
+    el.style.top = `${Math.round(node._y)}px`;
+  });
+
+  // 4. Draw smooth XMind Cubic Bezier SVG curves
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const frag = document.createDocumentFragment();
+
+  visibleNodes.forEach(({ node }) => {
+    if (!node._parent) return;
+    const p = node._parent;
+    const dir = node._dir;
+
+    let x1, y1, x2, y2;
+    if (p._level === 0) {
+      x1 = dir === 1 ? (p._x + p._w - 4) : (p._x + 4);
+      y1 = p._y + p._h / 2;
+    } else {
+      x1 = dir === 1 ? (p._x + p._w) : p._x;
+      y1 = p._y + p._h / 2;
+    }
+    x2 = dir === 1 ? node._x : (node._x + node._w);
+    y2 = node._y + node._h / 2;
+
+    const dx = Math.abs(x2 - x1);
+    const cp1x = x1 + dir * dx * 0.46;
+    const cp2x = x2 - dir * dx * 0.46;
+
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', `M ${x1} ${y1} C ${cp1x} ${y1}, ${cp2x} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', node._color);
+    path.setAttribute('stroke-linecap', 'round');
+
+    const sw = node._level === 1 ? 3.4 : (node._level === 2 ? 2.1 : 1.5);
+    path.setAttribute('stroke-width', sw);
+    const op = (state.searchHits.size > 0 && !state.searchHits.has(node.id)) ? 0.18 : (node._level === 1 ? 0.85 : 0.62);
+    path.setAttribute('stroke-opacity', op);
+
+    frag.appendChild(path);
+  });
+
+  edgesSvg.appendChild(frag);
+  updateMasteryUI();
+}
+
+// ============================================================
+// 5. 画布平移、缩放与视角定位
+// ============================================================
+function applyTransform(animate = false) {
+  viewport.style.transition = animate ? 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+  viewport.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+  document.getElementById('zoomPct').textContent = `${Math.round(state.scale * 100)}%`;
+}
+
+function getBounds(rootNode = MINDMAP_DATA) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  function walk(n) {
+    if (typeof n._x !== 'number') return;
+    minX = Math.min(minX, n._x);
+    maxX = Math.max(maxX, n._x + n._w);
+    minY = Math.min(minY, n._y);
+    maxY = Math.max(maxY, n._y + n._h);
+    if (!state.collapsed.has(n.id) && n.children) {
+      n.children.forEach(walk);
+    }
+  }
+  walk(rootNode);
+  return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY };
+}
+
+function fitSubtree(rootNode = MINDMAP_DATA, animate = false) {
+  const b = getBounds(rootNode);
+  if (!isFinite(b.w) || b.w <= 0) return;
+  const topOffset = document.querySelector('.topbar').offsetHeight + 18;
+  const padX = 48, padY = 44;
+  const availW = Math.max(300, window.innerWidth - padX * 2);
+  const availH = Math.max(240, window.innerHeight - topOffset - padY * 2);
+
+  let s = Math.min(availW / b.w, availH / b.h);
+  s = Math.max(0.28, Math.min(1.18, s));
+  state.scale = s;
+
+  const cx = (b.minX + b.maxX) / 2;
+  const cy = (b.minY + b.maxY) / 2;
+  state.tx = window.innerWidth / 2 - cx * s;
+  state.ty = topOffset + (window.innerHeight - topOffset) / 2 - cy * s;
+  applyTransform(animate);
+}
+
+function fitToScreen(animate = false) {
+  fitSubtree(MINDMAP_DATA, animate);
+}
+
+function centerOnNode(node, targetScale = null, animate = true) {
+  if (typeof node._x !== 'number') return;
+  if (targetScale) state.scale = targetScale;
+  const topOffset = document.querySelector('.topbar').offsetHeight;
+  const cx = node._x + node._w / 2;
+  const cy = node._y + node._h / 2;
+  state.tx = window.innerWidth / 2 - cx * state.scale;
+  state.ty = topOffset + (window.innerHeight - topOffset) / 2 - cy * state.scale;
+  applyTransform(animate);
+}
+
+// Mouse drag panning
+let isDragging = false, dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
+
+stage.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  isDragging = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  startTx = state.tx;
+  startTy = state.ty;
+  stage.classList.add('dragging');
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  state.tx = startTx + (e.clientX - dragStartX);
+  state.ty = startTy + (e.clientY - dragStartY);
+  applyTransform(false);
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  stage.classList.remove('dragging');
+});
+
+// Touch panning
+let touchId = null;
+stage.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 1) {
+    const t = e.touches[0];
+    touchId = t.identifier;
+    isDragging = true;
+    dragStartX = t.clientX;
+    dragStartY = t.clientY;
+    startTx = state.tx;
+    startTy = state.ty;
+  }
+}, { passive: true });
+
+stage.addEventListener('touchmove', (e) => {
+  if (!isDragging || e.touches.length !== 1) return;
+  const t = e.touches[0];
+  state.tx = startTx + (t.clientX - dragStartX);
+  state.ty = startTy + (t.clientY - dragStartY);
+  applyTransform(false);
+}, { passive: true });
+
+stage.addEventListener('touchend', () => { isDragging = false; });
+
+// Wheel zoom toward cursor
+stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.1 : 0.91;
+  zoomAt(e.clientX, e.clientY, state.scale * factor);
+}, { passive: false });
+
+function zoomAt(clientX, clientY, newScale) {
+  newScale = Math.max(0.22, Math.min(2.2, newScale));
+  const ratio = newScale / state.scale;
+  state.tx = clientX - (clientX - state.tx) * ratio;
+  state.ty = clientY - (clientY - state.ty) * ratio;
+  state.scale = newScale;
+  applyTransform(false);
+}
+
+stage.addEventListener('dblclick', () => fitToScreen(true));
+stage.addEventListener('click', () => closeDetailCard());
+
+// ============================================================
+// 6. 节点速记卡 & 背熟进度
+// ============================================================
+const detailCard = document.getElementById('detailCard');
+const dcCrumb = document.getElementById('dcCrumb');
+const dcTitle = document.getElementById('dcTitle');
+const dcBody = document.getElementById('dcBody');
+const dcMasterBtn = document.getElementById('dcMasterBtn');
+const dcToggleChildren = document.getElementById('dcToggleChildren');
+const dcFocusBtn = document.getElementById('dcFocusBtn');
+
+function getBreadcrumb(node) {
+  const parts = [];
+  let cur = node._parent;
+  while (cur && cur._level > 0) {
+    parts.unshift(cur.short || cur.label);
+    cur = cur._parent;
+  }
+  return parts.length ? parts.join(' › ') : '《战略管理》全书总纲';
+}
+
+function selectNode(id, openCard = true) {
+  state.selectedId = id;
+  document.querySelectorAll('.mm-node.selected').forEach(el => el.classList.remove('selected'));
+  const el = nodesLayer.querySelector(`.mm-node[data-id="${CSS.escape(id)}"]`);
+  if (el) el.classList.add('selected');
+
+  const node = nodeMap.get(id);
+  if (!node || !openCard) return;
+
+  dcCrumb.textContent = getBreadcrumb(node);
+  dcTitle.textContent = node.label;
+
+  let bodyHtml = node.note || '';
+  if (!bodyHtml) {
+    // Inherit parent note if leaf has no dedicated note
+    if (node._parent && node._parent.note) {
+      bodyHtml = `<div style="font-size:11px;color:var(--text-3);margin-bottom:4px">所属考点速记提示：</div>${node._parent.note}`;
+    } else if (node.children && node.children.length) {
+      bodyHtml = `包含 <strong>${node.children.length}</strong> 个直接子分支（共 ${countDescendants(node)} 个知识点）。点击右侧小圆点或双击节点可展开/折叠。`;
+    } else {
+      bodyHtml = '💡 建议结合所属章节框架默背本条关键词，点击下方「标记已背熟」记录冲刺进度。';
+    }
+  }
+  dcBody.innerHTML = bodyHtml;
+
+  const isDone = state.mastered.has(id);
+  dcMasterBtn.classList.toggle('done', isDone);
+  dcMasterBtn.textContent = isDone ? '✓ 已背熟（点击取消）' : '✅ 标记已背熟';
+
+  dcToggleChildren.style.display = (!node._isLeaf && node._level > 0) ? 'inline-flex' : 'none';
+  detailCard.classList.add('open');
+}
+
+function closeDetailCard() {
+  detailCard.classList.remove('open');
+}
+
+document.getElementById('dcClose').addEventListener('click', closeDetailCard);
+
+dcMasterBtn.addEventListener('click', () => {
+  if (!state.selectedId) return;
+  if (state.mastered.has(state.selectedId)) state.mastered.delete(state.selectedId);
+  else state.mastered.add(state.selectedId);
+  try {
+    localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...state.mastered]));
+  } catch {}
+  render();
+  selectNode(state.selectedId, true);
+});
+
+dcToggleChildren.addEventListener('click', () => {
+  if (!state.selectedId) return;
+  toggleCollapse(state.selectedId);
+  selectNode(state.selectedId, true);
+});
+
+dcFocusBtn.addEventListener('click', () => {
+  const node = nodeMap.get(state.selectedId);
+  if (node) centerOnNode(node, Math.max(state.scale, 1.05), true);
+});
+
+function updateMasteryUI() {
+  // Count level 2 branch points as trackable core checkpoints
+  let total = 0, done = 0;
+  nodeMap.forEach(n => {
+    if (n._level === 2) {
+      total++;
+      if (state.mastered.has(n.id)) done++;
+    }
+  });
+  const totalMastered = state.mastered.size;
+  document.getElementById('masteryText').textContent = `${done}/${total} 考点` + (totalMastered > done ? ` (+${totalMastered - done})` : '');
+}
+
+// ============================================================
+// 7. 工具栏交互绑定
+// ============================================================
+function setActiveDepthBtn(activeId) {
+  ['lvl1Btn', 'lvl2Btn', 'lvl3Btn', 'lvlAllBtn'].forEach(id => {
+    document.getElementById(id).classList.toggle('active', id === activeId);
+  });
+}
+
+document.getElementById('layoutBalanced').addEventListener('click', () => {
+  state.layout = 'balanced';
+  document.getElementById('layoutBalanced').classList.add('active');
+  document.getElementById('layoutRight').classList.remove('active');
+  render();
+  fitToScreen(true);
+});
+
+document.getElementById('layoutRight').addEventListener('click', () => {
+  state.layout = 'right';
+  document.getElementById('layoutRight').classList.add('active');
+  document.getElementById('layoutBalanced').classList.remove('active');
+  render();
+  fitToScreen(true);
+});
+
+document.getElementById('lvl1Btn').addEventListener('click', () => {
+  setExpandDepth(1); setActiveDepthBtn('lvl1Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvl2Btn').addEventListener('click', () => {
+  setExpandDepth(2); setActiveDepthBtn('lvl2Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvl3Btn').addEventListener('click', () => {
+  setExpandDepth(3); setActiveDepthBtn('lvl3Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvlAllBtn').addEventListener('click', () => {
+  setExpandDepth(99); setActiveDepthBtn('lvlAllBtn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+// Recall / Cloze Mode
+const recallBtn = document.getElementById('recallBtn');
+recallBtn.addEventListener('click', () => {
+  state.recallMode = !state.recallMode;
+  state.revealed.clear();
+  document.body.classList.toggle('recall-mode', state.recallMode);
+  recallBtn.classList.toggle('recall-on', state.recallMode);
+  recallBtn.textContent = state.recallMode ? '🧠 背诵中（点击揭晓）' : '🧠 背诵遮罩';
+  if (state.recallMode) {
+    // Expand to level 3 so leaf nodes are visible to test!
+    setExpandDepth(99);
+    setActiveDepthBtn('lvlAllBtn');
+    render();
+  } else {
+    render();
+  }
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchCount = document.getElementById('searchCount');
+
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  state.searchQuery = q;
+  state.searchHits.clear();
+  searchClear.style.display = q ? 'block' : 'none';
+
+  if (!q) {
+    searchCount.textContent = '';
+    render();
+    return;
+  }
+
+  let firstHit = null;
+  nodeMap.forEach(n => {
+    const hay = `${n.label} ${n.sub || ''} ${n.note || ''}`.toLowerCase();
+    if (hay.includes(q)) {
+      state.searchHits.add(n.id);
+      if (!firstHit) firstHit = n;
+      // Expand all ancestors of matching nodes
+      let p = n._parent;
+      while (p) {
+        state.collapsed.delete(p.id);
+        p = p._parent;
+      }
+    }
+  });
+
+  searchCount.textContent = state.searchHits.size ? `${state.searchHits.size} 处` : '无匹配';
+  render();
+  if (firstHit) {
+    centerOnNode(firstHit, Math.max(state.scale, 1.0), true);
+    selectNode(firstHit.id, true);
+  }
+}
+
+let searchTimer = null;
+searchInput.addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => runSearch(e.target.value), 160);
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  runSearch('');
+  searchInput.focus();
+});
+
+// Zoom buttons
+document.getElementById('zoomIn').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, state.scale * 1.18);
+});
+document.getElementById('zoomOut').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, state.scale * 0.85);
+});
+document.getElementById('zoomPct').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1);
+});
+document.getElementById('fitBtn').addEventListener('click', () => fitToScreen(true));
+
+// Dark mode
+const darkBtn = document.getElementById('darkBtn');
+darkBtn.textContent = state.darkMode ? '☀️' : '🌙';
+darkBtn.addEventListener('click', () => {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle('dark', state.darkMode);
+  darkBtn.textContent = state.darkMode ? '☀️' : '🌙';
+  try { localStorage.setItem(STORAGE_DARK, String(state.darkMode)); } catch {}
+});
+
+// Fullscreen
+document.getElementById('fullBtn').addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+});
+
+// Keyboard shortcuts
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement === searchInput) {
+    if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+    return;
+  }
+  if (e.key === '/' || (e.ctrlKey && e.key.toLowerCase() === 'f')) {
+    e.preventDefault(); searchInput.focus();
+  } else if (e.key === '0') {
+    fitToScreen(true);
+  } else if (e.key === 'Escape') {
+    closeDetailCard();
+  }
+});
+
+// ============================================================
+// 8. 初始化渲染
+// ============================================================
+buildChapterBar();
+render();
+// Slight delay to guarantee fonts & layout settled before initial fit
+requestAnimationFrame(() => fitToScreen(false));
+window.addEventListener('resize', () => {
+  // Keep canvas responsive without jarring jumps
+});
+</script>
+</body>
+</html>

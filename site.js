@@ -1,5 +1,16 @@
 const units = [
   {
+    id: 'mindmap',
+    group: '考前总览',
+    badge: '思维导图',
+    title: '全书 XMind 冲刺思维导图',
+    file: 'unit/mindmap.html',
+    icon: '🧠',
+    stars: '★★★★★ 考前速记',
+    core: true,
+    desc: '一图打通全书全部章节与分支考点，支持左右导图/逻辑图切换、背诵遮罩自测、速记口诀与搜索定位。'
+  },
+  {
     id: '0',
     group: '考前总览',
     badge: '考纲',
