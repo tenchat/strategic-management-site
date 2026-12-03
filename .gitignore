@@ -12,3 +12,7 @@ desktop.ini
 *.toc
 *.synctex.gz
 *.bak
+node_modules/
+.vercel/
+.env
+.env.*
