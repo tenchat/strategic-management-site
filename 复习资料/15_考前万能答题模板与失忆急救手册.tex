@@ -1,0 +1,530 @@
+\documentclass[10.5pt,a4paper]{ctexart}
+
+% ==================== 页面与版式设置 ====================
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+% ==================== 配色方案 ====================
+\definecolor{navy}{HTML}{1E3A8A}
+\definecolor{navybg}{HTML}{EFF6FF}
+\definecolor{crimson}{HTML}{B91C1C}
+\definecolor{crimsonbg}{HTML}{FEF2F2}
+\definecolor{emerald}{HTML}{047857}
+\definecolor{emeraldbg}{HTML}{ECFDF5}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FFFBEB}
+\definecolor{slate}{HTML}{334155}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{linegray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  pdftitle={战略管理期末考前万能答题模板与失忆急救手册},
+  pdfauthor={Strategic Management Exam Prep}
+}
+
+% ==================== 标题与页眉页脚样式 ====================
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {\thesection}{0.6em}{}
+  [\vspace{2pt}\titlerule]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{slate}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{navy}}
+  {\thesubsubsection}{0.4em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}《战略管理》期末考前万能答题模板与失忆急救手册（12月5日考试专用）}
+\fancyhead[R]{\small\color{muted}题型/知识点 + 说明/技巧}
+\fancyfoot[C]{\small\color{muted}第 \thepage\ 页}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==================== 列表紧凑间距 ====================
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.28}
+
+% ==================== 四类专属功能框 ====================
+\newtcolorbox{templatebox}[1]{
+  breakable,
+  colback=navybg,
+  colframe=navy,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={【标准答题模板】#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  boxrule=0.8pt,arc=3pt
+}
+
+\newtcolorbox{rescuebox}[1]{
+  breakable,
+  colback=emeraldbg,
+  colframe=emerald,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={【失忆急救 · 万能角度与技巧】#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  boxrule=0.8pt,arc=3pt
+}
+
+\newtcolorbox{trapbox}[1]{
+  breakable,
+  colback=amberbg,
+  colframe=amber,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={【口径防踩坑 · 易混辨析】#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  boxrule=0.8pt,arc=3pt
+}
+
+\newtcolorbox{hotbox}[1]{
+  breakable,
+  colback=crimsonbg,
+  colframe=crimson,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={【最高频压轴 · 必背核心】#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  boxrule=0.8pt,arc=3pt
+}
+
+% ==================== 正文开始 ====================
+\begin{document}
+
+% 封面页眉横幅
+\begin{tcolorbox}[colback=navy,colframe=navy,arc=4pt,left=14pt,right=14pt,top=12pt,bottom=12pt]
+  {\LARGE\bfseries\color{white}《战略管理》期末考前万能答题模板与失忆急救手册}\\[4pt]
+  {\small\color{white!85}按「题型 / 核心知识点 + 说明 / 考场技巧」组织 · 覆盖第 1、2、3、5、6、7、8 章及五大经典案例 · 专为考前冲刺与临场高分设计}
+\end{tcolorbox}
+
+\vspace{4pt}
+
+% ============================================================
+\section{考情全景、时间分配与底层得分逻辑}
+% ============================================================
+
+\subsection{题型分值、不考范围与 120 分钟时间分配}
+\begin{center}
+\begin{tabularx}{\textwidth}{l c c X}
+\toprule
+\textbf{题型} & \textbf{题量与分值} & \textbf{建议用时} & \textbf{核心阅卷逻辑与拿分说明} \\
+\midrule
+\textbf{一、选择题} & 10 题 $\times$ 2 分 = \textbf{20 分} & 12--15 分钟 & 考概念归属、量化阈值与课本口径陷阱。遇到拿不准的题用排除法，\textbf{切忌纠结超时}。 \\
+\textbf{二、简答题} & 3 题 $\times$ 10 分 = \textbf{30 分} & 25--30 分钟 & 老师明确要求：\textbf{“把要点答出来即可”}。务必标序号 \ding{172}\ding{173}\ding{174}\ding{175}\ding{176}，每点“关键词+1句解释”。 \\
+\textbf{三、论述题} & 1 题 $\times$ 20 分 = \textbf{20 分} & 25--30 分钟 & 全卷单题分值最高！\textbf{80\% 概率落在第 5 章业务层战略或第 6 章多元化/一体化}。必须充分展开+举正反案例。 \\
+\textbf{四、案例分析} & 3 小问 = \textbf{30 分} & 35--40 分钟 & 最容易保底拿 22--26 分！\textbf{一半答案藏在材料里}，每点严格用“理论标签 + 抄材料证据 + 结论”。 \\
+\textbf{检查复核} & —— & 5--10 分钟 & 检查有无漏答小问、术语是否写反（如前向/后向）、卷面是否分点清晰。 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{hotbox}{考前必知的三条硬规则}
+\begin{itemize}
+  \item \textbf{不考范围}：第 4 章、第 9 章（战略实施）、PPT 独有而教材未涉及的拓展（如老师点名的第 8 章 PPT“合作问题及治理”）。
+  \item \textbf{复习权重}：\textbf{第 5 章业务层战略（最高重点）} $>$ \textbf{第 2、3 章分析工具（必考）} $>$ \textbf{第 6 章（一体化与多元化）} $>$ \textbf{第 7 章（国际化）} $>$ \textbf{第 8 章（并购联盟重组）}。
+  \item \textbf{术语规则}：今年首次换新教材，遇口径冲突\textbf{一律以课本为准}；常见差异（如“低成本定位/成本领先”）试卷会括号并列，作答时写课本术语（可括号注旧称）最稳妥。
+\end{itemize}
+\end{hotbox}
+
+\subsection{战略管理底层“万能思考轴”：忘了具体模型时就靠它！}
+哪怕考场上大脑完全空白，记住战略管理全书其实只围绕\textbf{一条逻辑链}展开：
+\[
+\underbrace{\text{外部环境(O/T：PESTPN + 五力)}}_{\text{第2章：可以做什么}}
+\;+\;
+\underbrace{\text{内部条件(S/W：资源/能力/价值链/VRIO)}}_{\text{第3章：能够做什么}}
+\;\Longrightarrow\;
+\underbrace{\text{战略选择(业务层 + 公司层 + 国际化 + 并购联盟)}}_{\text{第5--8章：怎么赢、做什么业务}}
+\;\Longrightarrow\;
+\underbrace{\text{组织与管控匹配(结构/控制/激励/文化)}}_{\text{结构跟随战略}}
+\]
+\textbf{核心技巧}：任何主观题（简答、论述、案例），只要你沿着\textbf{“外部分析 $\to$ 内部分析 $\to$ 战略定位与取舍 $\to$ 价值链落地 $\to$ 组织文化保障 $\to$ 风险与动态调整”}这根轴去组织答案，写出来的每一句话都天然符合战略管理专业话语体系！
+
+% ============================================================
+\section{第一部分：选择题（20 分）—— 全书高频考点与秒杀技巧}
+% ============================================================
+
+\subsection{全书十大课本 vs PPT 口径防踩坑速查（选择题最高频！）}
+\begin{trapbox}{考场防踩坑：以下 10 处最容易在选择题里挖坑，直接记结论！}
+\begin{enumerate}
+  \item \textbf{第 1 章 · 战略定义三特征}：课本为\textbf{连续性、一致性、创新性}（PPT 旧版写“集中性”）；新增\textbf{制度基础观}。
+  \item \textbf{第 2 章 · 外部环境分析四步骤}：课本为\textbf{确认重要因素 $\to$ 确定关键因素 $\to$ 预测变化趋势 $\to$ 判断对战略选择的影响} + \textbf{EFE 矩阵}（均分 2.5，高于 2.5 优于行业平均），不要错选希特版“扫描/监测/预测/评估”。
+  \item \textbf{第 2 章 · 行业内部竞争与生态}：课本列 8 项（含\textbf{竞争者经营目的多样性}）；新增\textbf{战略生态网络}五大功能（战略合作、网络通道、优势互补、网络沟通、网络自组织）。
+  \item \textbf{第 3 章 · 企业资源分类（头号陷阱！）}：课本表 3-1 分\textbf{3 大类}——有形资源（实物/财务/组织）、无形资源（\textbf{技术资源}、声誉资源）、\textbf{人力资源单列}！（PPT 旧版错把技术归有形、人力归无形）。
+  \item \textbf{第 3 章 · 价值链支持活动}：课本完整版有\textbf{4 项（含采购管理）}，PPT 漏了采购管理；\textbf{设备维修属生产经营}，产品售后维修属客户服务。
+  \item \textbf{第 3 章 · SWOT 结果定位}：SO/ST/WO/WT 是应对已知环境变化的\textbf{“策略”而非“战略”}！
+  \item \textbf{第 5 章 · 动态竞争预测对手反应 4 变量}：课本第 2 项为\textbf{参与者的声誉}（PPT 写“市场信号的传递”）。
+  \item \textbf{第 6 章 · 纵向一体化归属与总部控制}：课本将纵向一体化归入\textbf{纵向行业多元化}；总部三控制方式（战略/财务/混合）+ \textbf{BCG 矩阵}（明星/金牛/问号/瘦狗）。
+  \item \textbf{第 7 章 · 公司层国际化战略数量}：课本仅划\textbf{3 种（多国化/全球化/跨国化）}，不含传统“国际战略”。
+  \item \textbf{第 8 章 · 战略联盟与企业重组}：联盟含\textbf{职能层}，业务层联盟 4 类（含“减少竞争/共谋战略联盟”）；新增\textbf{8.3 企业重组}（人员/组织/业务重组）；PPT“合作问题及治理”\textbf{不考}。
+\end{enumerate}
+\end{trapbox}
+
+\subsection{分章选择题必考关键词与一秒判定技巧}
+\begin{longtable}{p{2.2cm} p{5.8cm} p{8.1cm}}
+\toprule
+\textbf{章节与考点} & \textbf{核心知识点（必考概念/数字）} & \textbf{考场秒杀技巧 / 易混辨析} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{章节与考点} & \textbf{核心知识点（必考概念/数字）} & \textbf{考场秒杀技巧 / 易混辨析} \\
+\midrule
+\endhead
+\textbf{第 1 章}\newline 明茨伯格 5P & 计划(Plan)、计策(Ploy)、模式(Pattern)、定位(Position)、观念(Perspective) & 切忌与营销 4P 混淆！“虚张声势吓退对手”=计策(Ploy)；“事后形成的行为一致”=模式(Pattern)；“共同世界观”=观念(Perspective)。 \\
+\midrule
+\textbf{第 1 章}\newline 安索夫四要素 & 产品和市场范围、竞争优势、协同作用、增长向量 & \textbf{秒杀口诀}：“\textbf{范围定范围，优势作保证，协同来挖潜，向量指方向}”。 \\
+\midrule
+\textbf{第 1 章}\newline 愿景/使命/目标 & 愿景(去哪)、使命(为何存在)、目标(量化指标)；德鲁克：目的=创造顾客，功能=营销+创新 & \textbf{使命的制定与陈述是战略管理的起点和基础}；\textbf{期限越短，目标所含具体内容越多}。 \\
+\midrule
+\textbf{第 1 章}\newline 战略三层次 & 公司层(总部)、业务层(事业部 SBU)、职能层(产供销研财人) & 看到“进入某新行业/并购/多元化”选\textbf{公司层}；看到“在某市场打败对手/低成本/差异化”选\textbf{业务层}；单一业务企业二者合一。 \\
+\midrule
+\textbf{第 1 章}\newline 绩效四指标 & 会计指标(ROA/ROE)、经济增加值(EVA)、净现值(NPV)、托宾 $q$ 比率 & 扣除全部资本成本(含权益成本)选 \textbf{EVA}；考虑货币时间价值现金流折现选 \textbf{NPV}；市值/重置成本($q>1$ 说明有无形资产)选\textbf{托宾 $q$}。 \\
+\midrule
+\textbf{第 2 章}\newline PESTPN 辨析 & 政治(P)、经济(E)、社会(S)、技术(T)、人口(P)、自然(N) & 老龄化比例/下沉人口数=\textbf{人口 P}；银发消费观/国潮习惯=\textbf{社会 S}；碳交易法规=\textbf{政治 P}；气候变暖/资源枯竭=\textbf{自然 N}。 \\
+\midrule
+\textbf{第 2 章}\newline 波特五力陷阱 & 新进入者、供应商、购买者、替代品、现有竞争；进退壁垒四象限 & 供应商打入本行业=\textbf{前向一体化}；买方打入本行业=\textbf{后向一体化}。可口可乐 vs 百事=\textbf{现有竞争}；可乐 vs 奶茶=\textbf{替代品}。\textbf{高进低退最理想，低进高退最糟糕}。 \\
+\midrule
+\textbf{第 2 章}\newline 战略群组 & 3 类变量（组织/营销产品/财务）；群组内竞争最激烈，群间有移动壁垒 & 选变量原则：选 \textbf{2--3 项}决定性差异变量，\textbf{绝不选所有公司都相同的变量}。 \\
+\midrule
+\textbf{第 3 章}\newline VRIN / VRIO & V(价值性)、R(稀缺性)、I(难模仿性)、N(不可替代性)/O(可组织性) & \textbf{一秒判定}：无V=劣势；有V无R=均势；VR有I无=暂时优势；VRI有N/O无=未充分利用；\textbf{全有=持续竞争优势}。 \\
+\midrule
+\textbf{第 5 章 \textcolor{crimson}{\ding{72}}}\newline 基本竞争战略 & 低成本定位、高差异定位、聚焦战略（低成本聚焦 / 高差异聚焦） & 成本领先 $\neq$ 低质低价；聚焦适合中小企业成为“小型巨人”；能力不足既要又要 $\to$ \textbf{“夹在中间”（赫尔死亡谷）}。 \\
+\midrule
+\textbf{第 6 章}\newline 赖利-鲁迈特 & 单一($>95\%$)、主导($70\%\text{--}95\%$)、相关约束/相关联系/不相关($<70\%$) & \textbf{必背两数字：95\% 与 70\%}！高度互联共享=相关约束型；链式弱关联(A连B、B连C)=相关联系型。 \\
+\midrule
+\textbf{第 6 章}\newline SIC 与 HHI & SIC 四位数/两位数；$HHI=\sum S_i^2$，多元化指数 $D=1-\sum P_i^2$ & 同 4 位=专业化；\textbf{同 2 位跨 4 位=相关多元化}；\textbf{跨 2 位=不相关多元化}。$HHI$ 越大越集中，$D$ 越大越多元化。 \\
+\midrule
+\textbf{第 6 章}\newline 组织与业务矩阵 & U型(一体化)、M型(多元化)；业务矩阵：能够做(匹配度) $\times$ 可以做(价值创造) & 相关 $\to$ \textbf{合作型}；不相关 $\to$ \textbf{竞争型}；混合 $\to$ \textbf{SBU}。高高=核心；高低=现金流；\textbf{低高=陷阱业务}；低低=包袱。 \\
+\midrule
+\textbf{第 7 章}\newline 进入模式与战略 & 出口/许可/联盟/跨国并购/全资绿地；多国化/全球化/跨国化 & 投入/风险/控制力从 1 到 5 递增。\textbf{要快选并购，要保密选绿地}。组织口诀：\textbf{多国区域分权、全球产品集权、跨国矩阵双汇报}。 \\
+\midrule
+\textbf{第 8 章}\newline 联盟/并购/重组 & 联盟(JV/交叉持股/非产权)；并购(横向/纵向/混合/跨国)；重组(人员/组织/业务) & 合资 JV(50:50)联系最紧；非产权契约最灵活。\textbf{兼并}=平等合一原法人消；\textbf{收购}=买权控制目标法人常存。 \\
+\bottomrule
+\end{longtable}
+
+% ============================================================
+\section{第二部分：简答题（30 分）—— 通用模板、失忆急救与 18 道高频题}
+% ============================================================
+
+\subsection{简答题通用答题模板与失忆急救箱}
+
+\begin{templatebox}{10 分简答题标准四段式结构（写满 6--10 行即稳拿 8--10 分）}
+\begin{enumerate}
+  \item \textbf{定性破题（1 句，1--2 分）}：用自己的话给题干核心概念下个简明定义，或点明它在战略管理中的地位。
+  \item \textbf{核心要点（4--5 条，6--7 分）}：严格使用 \textbf{\ding{172}\ding{173}\ding{174}\ding{175}\ding{176}} 分行作答，每条采用\textbf{“加粗小标题 + 1 句原理解释”}（阅卷老师按点给分，小标题醒目直接拿满分！）。
+  \item \textbf{联系/收尾（1 句，1--2 分）}：补一句战略意义、前提条件或经典案例举例（如“例如蜜雪冰城/乐视”），瞬间拉高印象分。
+\end{enumerate}
+\end{templatebox}
+
+\begin{rescuebox}{简答题彻底想不起来？套用这 4 组万能切入角，保底拿 6--8 分！}
+\begin{itemize}
+  \item \textbf{\ding{172} 题目问“为什么 / 动因 / 影响因素”} $\Longrightarrow$ 按\textbf{“外部 2 点 + 内部 2 点”}拆解：\\
+  \quad (1) 外部市场与竞争压力（需求变化、行业竞争加剧/饱和、规避衰退）；(2) 外部政策与技术驱动（产业政策、新技术迭代）；(3) 内部降本增效诉求（规模经济、范围经济、降低交易费用）；(4) 内部资源能力盘活（利用闲置资源、获取稀缺技术/品牌/渠道）。
+  \item \textbf{\ding{173} 题目问“优势 / 利益 / 意义 / 作用”} $\Longrightarrow$ 直接背\textbf{“降本 + 提价 + 筑壁垒 + 促协同”四件套}：\\
+  \quad (1) 降低成本（规模经济、范围经济、节约交易费用）；(2) 创造顾客价值与溢价（提升满意度、增强品牌忠诚度）；(3) 构筑竞争护城河（抵御波特五力：提高进入壁垒、增强上下游议价主动权、抗价格战）；(4) 资源互补与风险分散（实现 $1+1>2$ 协同效应）。
+  \item \textbf{\ding{174} 题目问“风险 / 劣势 / 失败原因 / 局限”} $\Longrightarrow$ 直接背\textbf{“外变 + 敌袭 + 内僵 + 缺钱”四件套}：\\
+  \quad (1) 外部需求与技术剧变（忽视消费升级、被颠覆性技术或替代品淘汰）；(2) 竞争对手模仿或反击（低价平替稀释溢价、巨头多点反制）；(3) 内部管理与文化冲突（组织臃肿产生 X 非效率、文化排异、路径依赖与核心刚性）；(4) 财务与主业风险（资本投入大、经营杠杆高、跨行业抽血补贴稀释核心主业）。
+  \item \textbf{\ding{175} 题目问“措施 / 原则 / 保障 / 怎么做好”} $\Longrightarrow$ 直接背\textbf{“定位 + 组织 + 管控 + 创新”四板斧}：\\
+  \quad (1) 明确战略定位与取舍（清晰界定做什么/不做什么，避免夹在中间）；(2) 组织结构匹配（遵循“结构跟随战略”，合理划分集权与分权）；(3) 管控激励与文化配套（建立适配的预算、考核、薪酬体系与企业文化）；(4) 坚持顾客导向与动态创新（随环境变化持续迭代更新核心能力）。
+\end{itemize}
+\end{rescuebox}
+
+\subsection{全书 18 道最高频简答题：「要点 + 考场说明/失忆技巧」速查}
+
+\subsubsection{第 1 章 · 战略管理导论（3 题）}
+\begin{enumerate}
+  \item \textbf{简述企业战略的三个层次及其关系。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\ding{172} \textbf{公司总体战略}（总部：决定做什么业务和怎样发展业务，如多元化、一体化、国际化、并购）；\ding{173} \textbf{业务层战略/事业部战略}（SBU：决定如何在特定市场建立可持续竞争优势，如低成本、高差异、聚焦）；\ding{174} \textbf{职能层战略}（研发/生产/营销/财务/HR：决定如何具体操作实施前两层战略）。\textbf{关系}：层层支撑（职能支撑业务、业务支撑公司）；单一业务企业中公司层与业务层合二为一。
+    \item \textbf{记忆技巧}：记三问——\textbf{“选赛道（公司）$\to$ 打赢仗（业务）$\to$ 干细活（职能）”}。
+  \end{itemize}
+  \item \textbf{简述战略管理的基本过程（三大阶段）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\ding{172} \textbf{战略制定与选择}（外部识别 O/T、内部评估 S/W，确立愿景使命目标并选定方案）；\ding{173} \textbf{战略实施}（6 抓手：战略变革、匹配组织结构、培育企业文化、行动计划与预算、信息系统、考核激励）；\ding{174} \textbf{战略评价与控制}（2 任务：持续审视内外变化决定是否调整；定期评估绩效对比目标及时纠偏）。
+    \item \textbf{记忆技巧}：记“\textbf{定方向 $\to$ 抓落地（人财物构文信）$\to$ 看偏差纠偏}”，结合 I/O 与 RBV 双视角作答更满分。
+  \end{itemize}
+  \item \textbf{简述愿景、使命与目标的区别，以及战略目标与财务目标的关系。}
+  \begin{itemize}
+    \item \textbf{核心要点}：愿景答“去向何方”（长期精神蓝图）；使命答“为何存在/做什么”（\textbf{战略管理的起点}）；目标答“何时达成何种可衡量业绩”（期限越短内容越具体）。\textbf{战略目标（长期）vs 财务目标（短期）}：辩证统一——对立面是短期控费追求利润与长期投入研发/品牌冲突；统一面是财务是生存“血液”，战略是持续盈利“引擎”。处理原则：战略引领、财务约束、多元指标均衡考核。
+    \item \textbf{记忆技巧}：用“\textbf{梦想（愿景）$\to$ 定位（使命）$\to$ KPI（目标）}”+“\textbf{血液 vs 引擎}”展开，绝不跑偏！
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{第 2 章 · 外部环境分析（3 题）}
+\begin{enumerate}[resume]
+  \item \textbf{简述宏观环境分析的 PESTPN 六维框架及分析步骤。}
+  \begin{itemize}
+    \item \textbf{核心要点}：课本四步骤（确认重要 $\to$ 确定关键 $\to$ 预测趋势 $\to$ 判断影响 + EFE 矩阵）。六维度：\textbf{P 政治法律}（税收/反垄断/产业政策）、\textbf{E 经济}（GDP/利率汇率/消费力）、\textbf{S 社会文化}（价值观/消费观/国潮）、\textbf{T 技术}（研发突破/扩散速度/标准）、\textbf{P 人口}（总量/年龄老龄化/下沉地理分布）、\textbf{N 自然}（资源/气候/双碳）。
+    \item \textbf{记忆技巧}：按“\textbf{政经社技人自}”6 字顺序写，每维举 2 个具体指标即可拿满分。
+  \end{itemize}
+  \item \textbf{简述波特五力模型及其主要决定因素。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\ding{172} \textbf{潜在进入者威胁}（进入壁垒：规模经济、产品差异、初始资本、转换成本、渠道、非规模成本、政府专利 + 现有企业报复预期）；\ding{173} \textbf{供应商议价力}（集中度高、无替代、差异大转换成本高、\textbf{前向一体化}、本业不重要）；\ding{174} \textbf{购买者议价力}（集中度高、标准化无差异、成本占比高、利润低、\textbf{后向一体化}）；\ding{175} \textbf{替代品威胁}（价格吸引力、满意度、转换成本低）；\ding{176} \textbf{现有企业间竞争}（对手多势均力敌、增速慢、高固定/库存成本、同质化、产能阶跃、目的多样、高退出壁垒）。
+    \item \textbf{记忆技巧}：画个十字星（中间“现有竞争”，上下“新进入/替代品”，左右“供方/买方”），\textbf{忘了具体因素就从“集中度、差异化、转换成本、一体化”四个万能词往里填}！
+  \end{itemize}
+  \item \textbf{简述战略群组的含义、识别变量原则及战略意义。}
+  \begin{itemize}
+    \item \textbf{核心要点}：含义=行业内采用相同/相似战略的企业群体；三类识别变量（组织、营销产品、财务），原则是\textbf{选 2--3 个决定性变量，避免选所有公司都相同的变量}。战略意义：锁定最直接对手（群内竞争最烈、群间有移动壁垒）、明晰定位边界、把握行业 KSF、发现市场空白点。
+    \item \textbf{记忆技巧}：想“奶茶或奶粉分高端/中端/平价三派”，立刻想起群内互打、群间移动壁垒、找空白点。
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{第 3 章 · 内部环境分析（3 题）}
+\begin{enumerate}[resume]
+  \item \textbf{简述内部环境分析的三大难点及应对方法（课本新增高频！）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\ding{172} \textbf{复杂性}（内部要素交织难归因 $\to$ 保持客观中立+行业经验）；\ding{173} \textbf{不确定性}（S/W 相对外部 O/T 而定 $\to$ 同一团队做内外分析+反复匹配研究）；\ding{174} \textbf{利益冲突性}（评价过去触及部门资源与人事利益 $\to$ 营造危机意识与新愿景+用客观数据科学方法）。
+    \item \textbf{记忆技巧}：记三词——“\textbf{分不清（复杂）、定不准（不确定）、动奶酪（利益冲突）}”。
+  \end{itemize}
+  \item \textbf{简述核心专长（核心竞争力）的五大特征、难以模仿的四大机制及转化为核心障碍的两大原因。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{五大特征}（价值性、稀缺性、难以模仿性、不可替代性、延展性）；\textbf{难模仿四大机制}（路径依赖性、持久性、经济威慑性、因果模糊性）；\textbf{转化为核心障碍 2 原因}：\ding{172} 路径依赖（环境剧变仍沿用旧战略致不匹配）；\ding{173} 高度多元化或大跨度变革（依次破坏取舍清晰度、定位优势匹配与管理模式匹配）。
+    \item \textbf{记忆技巧}：五特征 = \textbf{VRIN + 延展性}；四机制 = “\textbf{历史久（路径）、不过时（持久）、太烧钱（威慑）、看不透（因果模糊）}”。
+  \end{itemize}
+  \item \textbf{简述波特价值链模型的构成，以及如何结合 VRIN/VRIO 开展内部环境分析。}
+  \begin{itemize}
+    \item \textbf{核心要点}：利润 = 顾客愿付总价值 $-$ 活动总成本。\textbf{5 项基本活动}（输入物流、制造运营、输出物流、营销销售、客户服务）+ \textbf{4 项支持活动}（企业基础设施、人力资源、技术开发、\textbf{采购管理}）。\textbf{结合应用}：先用价值链拆解活动找优势环节 $\to$ 用 VRIO（V价值/R稀缺/I难模仿/O可组织）检验是否构成持续竞争优势 $\to$ 对标对手 $\to$ 结合外部 O/T 导出 SWOT 四策略。
+    \item \textbf{记忆技巧}：基本活动按商品流向记“\textbf{进料 $\to$ 生产 $\to$ 发货 $\to$ 卖货 $\to$ 售后}”；支持活动记“\textbf{基、人、技、采}”。
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{第 5 章 · 业务层战略（\textcolor{crimson}{\ding{72}} 最高重点 · 4 题）}
+\begin{enumerate}[resume]
+  \item \textbf{简述低成本定位（成本领先）战略的构建领域、五力视角下的可持续性、风险及组织保障。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{5 大降本领域}（生产物流、营销研发、供应链采购、运营行政、数字化AI）；\textbf{五力 5 大优势}（构筑高进入障碍、买方压价时笑到最后、采购量大消化供方涨价、价格战仍能盈利、低价抵御替代品）；\textbf{3 大风险}（需求洞察偏差、技术迭代冲击、模式易被模仿；防范=保持顾客导向+创新能力）；\textbf{组织保障}（简单精炼集权、正式严格量化控制、计件/降本激励、成本文化）。
+    \item \textbf{记忆技巧}：脑中立刻想\textbf{蜜雪冰城}，降本领域与组织特征全能推出来！
+  \end{itemize}
+  \item \textbf{简述高差异定位（产品差异化）战略的构建领域、优势、风险及组织保障。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{7 大领域}（市场洞察、营销概念、全面质量、硬核研发、人才驱动、数字化重塑、绿色低碳；前提=溢价 $>$ 额外成本）；\textbf{五力 5 大优势}（无形进入壁垒、买方价格不敏感、高溢价缓冲并转嫁供方涨价、高忠诚抗同业竞争、高品质抵御替代品）；\textbf{4 大风险}（定价过高、差异失效、被模仿平替、规模扩大困难）；\textbf{组织保障}（课本：复杂分权职能结构、主观评价、计时工资、质量文化；PPT补充：打破部门墙跨部门协作、鼓励创新容忍失败）。
+    \item \textbf{记忆技巧}：脑中立刻想\textbf{苹果 / 星巴克}，把“研发、品牌、质量、服务、创新文化”写全即可！
+  \end{itemize}
+  \item \textbf{简述聚焦战略的细分类型、实施原则与三大风险。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{2 细分}（低成本聚焦如春秋航空；高差异聚焦如法拉利/始祖鸟）；\textbf{实施原则}（选对手最薄弱、最难被替代的细分市场；3 条件：无同类聚焦、市场有容量成长盈利力、自身资源有限）；\textbf{三大风险}（课本：\ding{172} 更小对手“再细分”；\ding{173} 宽市场巨头切入形成多点竞争劣势；\ding{174} 全球化与需求趋同致细分市场萎缩；可补 PPT“规模不足致高成本风险”）。
+    \item \textbf{记忆技巧}：风险记“\textbf{小的来切你、大的来压你、市场自己没了}”！
+  \end{itemize}
+  \item \textbf{简述独特性定位（蓝海 ERRC）的实施步骤，以及动态竞争中预测对手反应的四大变量。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{独特性 4 步}：\ding{172} 选独特诉求（目标市场 3 问）；\ding{173} 产品设计连续统一体；\ding{174} 蓝海 \textbf{ERRC 四步动作}（剔除 E、减少 R 降本 + 增加 R、创造 C 提价值，如瑞幸）；\ding{175} 坚守战略取舍与持续创新。\textbf{预测对手反应 4 变量}：\ding{172} \textbf{竞争行为性质}（战术快反 vs 战略慢但猛反）；\ding{173} \textbf{参与者声誉}（课本！好名声易被跟进）；\ding{174} \textbf{市场和产品依赖度}（主战场拼死反击）；\ding{175} \textbf{资源可利用度}（随时可调动资源）。
+    \item \textbf{记忆技巧}：ERRC 记“\textbf{剔减降本，增创蓝海}”；对手反应 4 变量记“\textbf{行为性质、声誉、依赖度、资源}”。
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{第 6、7、8 章 · 公司层战略（越靠前越重要 · 5 题）}
+\begin{enumerate}[resume]
+  \item \textbf{简述纵向一体化的三大理论依据及主要利弊（第 6 章）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{3 大依据}：\ding{172} 减少机会主义威胁（Williamson：资产专用性 $K$ 越高、交换越不确定，敲竹杠风险越大）；\ding{173} 降低交易费用（Coase：$K > K^*$ 自制，$K < K^*$ 外包）；\ding{174} 降低生产成本（工艺衔接，如钢铁热送）。\textbf{5 大利益}（内部协调/信息/交易/稳定/联合经营经济性、缓供需、抵攻击、价格歧视、满足专用投资）；\textbf{8 大风险}（移动壁垒、高经营杠杆、失灵活性、高退出壁垒、大资本、产业链难平衡、管理难、断外部创新通道）。
+    \item \textbf{记忆技巧}：想\textbf{比亚迪自造电池/芯片}，理论就写“防断供敲竹杠 + 省交易费 + 降工艺成本”，风险写“重资产、船大难掉头、产能难平衡”。
+  \end{itemize}
+  \item \textbf{简述多元化战略的动因、正负面效应、组织匹配与归核化战略（第 6 章）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{外部动因}（增强市场势力[交叉补贴/共同克制/互惠购买]、范围经济、避衰退、节税、反垄断）；\textbf{内部动因}（剩余资源、分散风险、交易成本、目标差距、委托代理私利）；\textbf{5 正面}（内部优势、协同效应、范围经济 $C(\sum X_i)<\sum C(X_i)$、分散非系统风险、信息优势）vs \textbf{5 负面}（X非效率、过度投资、跨行业补贴、信息不对称、主业不突出）；\textbf{M 型匹配}（相关$\to$合作型、不相关$\to$竞争型、混合$\to$SBU）；\textbf{归核化}（倒 U 型曲线，剥离包袱/陷阱业务回归主业）。
+    \item \textbf{记忆技巧}：想\textbf{乐视（反例）+ 格兰仕（正例）}，记住口诀“\textbf{鸡蛋、母鸡、篮子；协同、效率、风险}”。
+  \end{itemize}
+  \item \textbf{简述波特国家竞争优势钻石模型及五种海外进入模式的对比（第 7 章）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{钻石模型 4 要素}（生产要素[初级/高级]、需求要素、关联与辅助行业、企业战略结构与竞争；外部辅助变量：政府、机遇）。\textbf{5 种进入模式}（投入/风险/控制力依次升高）：出口（灵活但受关税运费限制）$\to$ 许可/特许（轻资产快扩但易养对手）$\to$ 战略联盟（资源互补但协调难）$\to$ 跨国并购（进入最快但文化整合难）$\to$ 全资绿地（控制保密最强但周期长风险独担）。
+    \item \textbf{记忆技巧}：钻石 4 要素记“\textbf{要素、需求、配套、竞争}”；进入模式按“\textbf{由轻到重、由快到稳}”排队写。
+  \end{itemize}
+  \item \textbf{比较三种公司层国际化战略的特征及其匹配的组织结构（第 7 章最高频！）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\ding{172} \textbf{多国化战略}（高本地响应、低全球整合 $\to$ 匹配\textbf{全球区域事业部制}，分权，例：雀巢）；\ding{173} \textbf{全球化战略}（低本地响应、高全球整合 $\to$ 匹配\textbf{全球产品事业部制}，集权规模经济，例：微软）；\ding{174} \textbf{跨国化战略}（高本地响应、高全球整合 $\to$ 匹配\textbf{全球矩阵结构}，双重汇报最复杂，例：宝洁）。
+    \item \textbf{记忆技巧}：15 字绝杀口诀——\textbf{“多国看区域（分权），全球看产品（集权），跨国用矩阵（双汇报）”}！
+  \end{itemize}
+  \item \textbf{简述战略联盟的三种形式与四大风险 / 德鲁克并购五原则 / 企业重组三大类型（第 8 章）。}
+  \begin{itemize}
+    \item \textbf{核心要点}：\textbf{联盟 3 形式}（合资企业 JV 50:50 最紧、交叉持股、非产权契约[外购/特许/合研]最灵活）与\textbf{4 风险}（目的冲突、合同不完全、文化管理冲突、投入不对等敲竹杠）。\textbf{德鲁克并购 5 原则}（互利共赢、核心驱动、尊重差异、一年内管理赋能、首年双方高管激励共进）。\textbf{企业重组 3 类型}（人员重组/裁员止血伤创新、组织重组/调架构破壁垒、业务重组/剥离非核心归核聚焦）。
+    \item \textbf{记忆技巧}：德鲁克 5 原则记“\textbf{共赢、协同、尊重、赋能、晋升}”，每词扩 1 句就是标准 10 分答案！
+  \end{itemize}
+\end{enumerate}
+
+% ============================================================
+\section{第三部分：论述题（20 分）—— 五步满格模板与 5 大压轴方向}
+% ============================================================
+
+\begin{templatebox}{20 分论述题“总—分—辨—例—总”五步满格模板（写满约 1 页 A4 纸）}
+\begin{enumerate}
+  \item \textbf{【一、破题定性（3 分，约 3--4 行）】}：准确界定题目核心概念的理论含义，亮明总论点（例：“在动态竞争环境下，企业战略没有绝对的优劣之分，关键在于与内外部环境的高度配称……”）。
+  \item \textbf{【二、核心机理展开（7 分，分 3--4 个小标题）】}：把理论拆开写透——每条遵循\textbf{“小标题 + 经济/管理逻辑阐释 + 落地抓手”}（如：顾客价值层面、价值链层面、抵御五力层面、组织管控层面）。
+  \item \textbf{【三、辩证分析：风险与边界条件（4 分，高分分水岭！）】}：绝不一边倒！必须写“\textbf{然而，该战略并非万能，在实践中存在明显边界与陷阱}”，列出 2--3 个核心风险或陷阱（如夹在中间、倒 U 型右端折价、路径依赖、文化冲突）及化解条件。
+  \item \textbf{【四、结合正反案例实证（4 分，一正一反最炸裂！）】}：写 1 个成功标杆案例（说明怎么做到位）+ 1 个失败/转型反例（说明踩了什么坑），把理论落地。
+  \item \textbf{【五、落地建议与金句升华（2 分，约 3 行）】}：提出 2 条可操作管理建议，并用 1 句课本金句收尾！
+\end{enumerate}
+\end{templatebox}
+
+\begin{rescuebox}{论述题字数不够、想不出理论细节时的“扩写三板斧”}
+\begin{itemize}
+  \item \textbf{\ding{172} 纵向拉长（按时间/流程写）}：把一件事拆成\textbf{“事前分析判断 $\to$ 事中价值链与组织执行 $\to$ 事后评价纠偏与动态迭代”}三步写，逻辑立刻丰满！
+  \item \textbf{\ding{173} 横向加维（借工具撑场面）}：讲任何战略优势都可以顺手借\textbf{波特五力}（抵御新进入者/议价/替代品/同业竞争）展开；讲任何战略落地都可以顺手借\textbf{价值链（研产供销服）+ 组织保障（结构/控制/激励/文化）}展开！
+  \item \textbf{\ding{174} 对比法扩充}：不知道怎么单夸 A 战略时，拉出对立面 B 战略对比（如讲低成本就对比高差异，讲一体化就对比外包，讲相关多元化就对比不相关多元化），篇幅和深度瞬间翻倍！
+\end{itemize}
+\end{rescuebox}
+
+\subsection{五大最可能命中的 20 分论述题压轴方向}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{p{3.1cm} X}
+\toprule
+\textbf{压轴方向} & \textbf{标准论述骨架（直接套用五步模板）} \\
+\midrule
+\textbf{方向 1 \textcolor{crimson}{\ding{72}}（头号）}\newline 低成本与高差异为何冲突？整合性定位如何破局？ &
+\textbf{破题}：低成本与高差异是波特两大基本定位，普通企业盲目叠加会陷入\textbf{“夹在中间”（赫尔死亡谷）}。\newline
+\textbf{为何冲突}：\ding{172} 价值活动冲突（标准化少SKU控费 vs 个性化高研发高服务）；\ding{173} 组织文化冲突（简单集权量化降本 vs 分权跨部门容忍失败创新）。\newline
+\textbf{如何破局（课本金句）}：依托\textbf{“相克分立放权 + 相生总部集权协同”}（分设事业部防文化内耗，总部统筹财务/基础研发/共用采购享规模与范围经济）+ 柔性制造/模块化/TQM/数字化赋能。\newline
+\textbf{正反案例}：正面=\textbf{丰田、优衣库、宜家}（伊甸园）；对比=\textbf{蜜雪冰城 vs 星巴克}（专注单一定位配称）。 \\
+\midrule
+\textbf{方向 2 \textcolor{crimson}{\ding{72}}}\newline 内卷价格战下，中小企业如何用业务层战略突围？ &
+\textbf{破题}：中小企业资源有限，正面硬拼大范围低成本或烧钱做全市场差异化胜算极低。\newline
+\textbf{突围三路径}：\ding{172} 首选\textbf{聚焦战略}（避实击虚，选巨头最薄弱且难替代的细分市场，做专精特新“小型巨人”）；\ding{173} 善用\textbf{独特性定位/蓝海 ERRC}（剔除冗余、减少非核心、增加痛点、创造新场景，打破同质化效率内卷转向“有效性”）；\ding{174} 运用\textbf{动态竞争思维}（发挥船小好调头速度优势，在巨头未反应前抢占细分生态位）。\newline
+\textbf{风险警示}：警惕巨头多点竞争降维打击、被更小对手再细分、细分市场萎缩。\newline
+\textbf{案例}：\textbf{春秋航空}（成本聚焦）、\textbf{始祖鸟/泡泡玛特}（差异聚焦）、\textbf{瑞幸咖啡}（蓝海 ERRC）。 \\
+\midrule
+\textbf{方向 3 \textcolor{crimson}{\ding{72}}}\newline 为什么企业热衷多元化却常失败？如何做好适度多元化？ &
+\textbf{破题}：多元化程度与绩效呈\textbf{倒“U”型曲线}，适度相关多元化绩效最高，过度不相关导致“多元化折价”。\newline
+\textbf{为何做（正面）}：范围经济 $C(\sum X_i)<\sum C(X_i)$、销售/生产/管理协同、市场势力（交叉补贴/共同克制/互惠购买）、内部资本市场与分散非系统风险。\newline
+\textbf{为何失败（负面）}：误入“能够做低、可以做高”的\textbf{陷阱业务}、跨行业抽血补贴、X非效率官僚成本、信息不对称、代理私利（帝国建造）、主业被稀释。\newline
+\textbf{如何破局}：坚持\textbf{归核化战略}（养好主业“母鸡”），剥离包袱与陷阱业务；遵循“结构跟随战略”（相关配合作型、不相关配竞争型、混合配 SBU）；把控动机、时机、速度与程度。\newline
+\textbf{正反案例}：反面=\textbf{乐视}（七大生态盲目跨界资金链断裂）；正面=\textbf{格兰仕/美的}（同心相关多元化）。 \\
+\midrule
+\textbf{方向 4}\newline 纵向一体化 vs 外包：企业如何确定产业边界？ &
+\textbf{破题}：纵向一体化是沿产业价值链向上游（后向）或下游（前向）延伸，是把市场交易内部化的边界决策。\newline
+\textbf{理论标尺}：结合\textbf{Williamson 机会主义威胁}（资产专用性 $K$ 与不确定性）+ \textbf{Coase 交易费用模型}（$K>K^*$ 时 $M(K)>C(K)+B$ 选一体化；$K<K^*$ 选外包）+ 工艺降本。\newline
+\textbf{双刃剑权衡}：利=防断供敲竹杠、内部协调/信息/联合经营经济、提高进入壁垒；弊=高经营杠杆、高退出壁垒、产业链产能难平衡、失去外部创新。\newline
+\textbf{组织管控}：采用 U 型职能制集权，用“任务小组、预算、管委会、制行分离、整体薪酬”破解职能冲突。\newline
+\textbf{案例}：\textbf{比亚迪}（自研电池/芯片保供，后期外供化解产能平衡难题）、\textbf{钢铁热送一体化}。 \\
+\midrule
+\textbf{方向 5}\newline 中国企业“出海”的国际化战略选择与风险破局 &
+\textbf{破题}：中国企业出海已从传统“寻市场/资源/效率”升级为\textbf{新兴动因（能力升级 + 抢占战略资产）}。\newline
+\textbf{战略与模式匹配}：评估母国\textbf{钻石模型}与企业 \textbf{FSA}；按投入/风险/控制力梯度选择进入模式（出口$\to$许可$\to$联盟$\to$跨国并购$\to$绿地）；按本地响应与全球整合压力选择\textbf{多国化/全球化/跨国化}并严格匹配区域/产品/矩阵结构。\newline
+\textbf{风险与整合破局}：防范政治（地缘法案）、经济（汇率）、经营（跨文化）三大风险；跨国并购遵循\textbf{德鲁克五原则}（互利、协同、尊重差异、赋能、激励）打破“七七定律”。\newline
+\textbf{案例}：\textbf{吉利并购沃尔沃}（抢战略资产+尊重独立整合成功）、\textbf{TikTok}（主动合规破政治风险）、\textbf{雀巢/微软/宝洁}。 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{第四部分：案例分析题（30 分 · 3 小问）—— 三段式模板与案例弹药库}
+% ============================================================
+
+\begin{hotbox}{30 分案例题黄金铁律：每一条答案必须用“三段式采分句型”！}
+\[
+\textbf{\ding{172} 亮理论标签（定性）} \;+\; \textbf{\ding{173} 抄材料原话/数据作证据（落地）} \;+\; \textbf{\ding{174} 下战略结论（升华）}
+\]
+\textbf{示范}：“\textbf{\ding{172} 从波特五力模型的‘购买者议价能力’来看}，\textbf{\ding{173} 材料中提到该行业产品高度同质化、消费者比价便捷且转换成本极低}，\textbf{\ding{174} 这导致买方议价能力极强，倒逼企业陷入价格战，构成了严峻的外部威胁。}”\\[2pt]
+\textbf{切忌}：只背理论不结合材料（最多拿一半），或只抄材料不贴理论标签（没有专业采分点）！
+\end{hotbox}
+
+\subsection{固定“三连问”万能拆解模板（直接对号入座！）}
+\begin{templatebox}{案例分析 3 小问通用作答骨架}
+\begin{enumerate}
+  \item \textbf{第 1 问（10 分）：环境诊断类（外部机会威胁 / 行业竞争态势 / 内部优劣势）}
+  \begin{itemize}
+    \item \textbf{问外部环境}：先用 \textbf{PESTPN} 挑材料里\textbf{明确出现的 2--3 个维度}（不要硬凑材料没写的！），再用 \textbf{波特五力} 拆 3--4 种显著力量（同业竞争、新进入者、买方、供方、替代品），最后总结该行业吸引力与核心 O/T。
+    \item \textbf{问内部条件}：先用 \textbf{价值链} 拆解企业的强项与短板环节（研发、供应链/制造、渠道/营销、品牌/服务），再用 \textbf{VRIO 框架} 检验其核心能力是否具备价值性、稀缺性、难以模仿性与可组织性，顺手检查是否存在\textbf{路径依赖/核心刚性}。
+  \end{itemize}
+  \item \textbf{第 2 问（10 分）：战略识别与成败剖析类（采用了什么战略？为何成功/失败？）}
+  \begin{itemize}
+    \item \textbf{先定性（写明战略名称）}：业务层判断是\textbf{低成本定位 / 高差异定位 / 聚焦 / 蓝海 ERRC / 整合性定位}；公司层判断是\textbf{纵向一体化 / 相关或不相关多元化 / 国际化（多国/全球/跨国）/ 并购或战略联盟 / 企业重组}。
+    \item \textbf{若问为何成功}：答\textbf{定位清晰（有取舍）+ 价值链深度配称（降本或增效）+ 协同效应/范围经济/降低交易费用 + 组织文化匹配}，每条配 1 句材料证据。
+    \item \textbf{若问为何失败}：答\textbf{外部误判（忽视需求升级/技术颠覆）+ 战略冒进（夹在中间 / 误入陷阱业务 / 过度不相关多元化）+ 财务与管理失控（跨行业抽血补贴 / 资金链断裂 / 并购文化整合失败 / 路径依赖僵化）}。
+  \end{itemize}
+  \item \textbf{第 3 问（10 分）：战略对策与建议类（下一步该怎么办？）}
+  \begin{itemize}
+    \item 直接套用\textbf{“战略定位 + 业务/能力 + 推进方式 + 组织管控”四维万能对策}（对应 SWOT 四策略 SO/WO/ST/WT）：\\
+    \ding{172} \textbf{清晰定位与业务组合优化}（如实施\textbf{归核化}剥离包袱与陷阱业务 / 从低成本向差异化升级 / 聚焦细分赛道避实击虚）；\\
+    \ding{173} \textbf{筑牢价值链与核心专长}（加大研发创新、供应链数字化/AI 赋能、品牌升级，打造 VRIO 护城河）；\\
+    \ding{174} \textbf{借力外部推进方式}（通过\textbf{战略联盟}互补短板、审慎并购做好文化整合、稳妥推进海外本土化合规）；\\
+    \ding{175} \textbf{组织结构与动态风控保障}（调整组织结构与战略配称、完善激励考核、建立财务与风险预警机制）。
+  \end{itemize}
+\end{enumerate}
+\end{templatebox}
+
+\begin{rescuebox}{案例题彻底失忆时的“材料反推法”急救技巧}
+当你完全不记得该用什么理论时，\textbf{用笔把材料里所有带感情色彩/数据/转折的句子圈出来}，按下面 4 个抽屉归类，贴上专业标签即可拿高分：
+\begin{itemize}
+  \item 圈到“政策扶持/法规监管/经济下行/消费升级/AI新技术/人口老龄化” $\longrightarrow$ 贴 \textbf{PESTPN 宏观环境} 标签；
+  \item 圈到“价格战/同行多/客户压价/上游芯片电池涨价/跨界对手涌入” $\longrightarrow$ 贴 \textbf{波特五力模型} 标签；
+  \item 圈到“自建工厂/供应链降本/低价爆款/独特设计/高毛利溢价/细分人群” $\longrightarrow$ 贴 \textbf{第 5 章业务层战略 + 价值链} 标签；
+  \item 圈到“向上游自产/跨界造车手机/资金链紧张/收购海外品牌/强强联合/裁员分拆” $\longrightarrow$ 贴 \textbf{第 6--8 章公司层战略（一体化/多元化/并购/联盟/重组）} 标签！
+\end{itemize}
+\end{rescuebox}
+
+\subsection{课内五大经典案例一页速查表（30 分真题原型）}
+\begin{center}
+\begin{tabularx}{\textwidth}{p{2.3cm} p{3.6cm} X}
+\toprule
+\textbf{经典案例} & \textbf{核心关联章节与模型} & \textbf{考场举证核心要点（一句话抓住命门）} \\
+\midrule
+\textbf{1. 格兰仕}\newline 二次创业 & 第 5 章（低成本$\to$差异化）\newline 第 6 章（相关多元化） & 微波炉极致规模成本领先 $\to$ 依托制造/渠道向光波炉、白电实施\textbf{同心相关多元化}（“两条腿走路”）；组织经历“集权$\to$分权$\to$再集权”；启示是跨界须守住核心制造业主业。 \\
+\midrule
+\textbf{2. 携程}\newline 入侵传统旅游 & 第 2 章（波特五力）\newline 第 3 章（价值链重构） & 机票酒店行业\textbf{极度分散、标准化易比价、佣金高、买方无统一入口}，故完胜书店与建材；难复制到医疗/教育/地产（高度非标、低频重决策、专业与政策壁垒高）。 \\
+\midrule
+\textbf{3. DeepSeek}\newline 入局空调（美的） & 第 2 章（PEST）\newline 第 3 章（VRIO）\newline 第 5 章（双轮差异化） & PEST 政策与 AI 技术拉动；用 \textbf{VRIO} 检验美的制造供应链+研发+AI生态；业务层采用\textbf{高差异定位 + 聚焦差异化}双轮驱动跳出家电价格战。 \\
+\midrule
+\textbf{4. 乐视}\newline 前世今生（反例） & 第 6 章（盲目不相关多元化、陷阱业务、归核化） & 从视频盲目极速跨界七大生态（电视/手机/体育/汽车），误入\textbf{低匹配度陷阱业务}，靠\textbf{跨行业抽血补贴}拖垮优质主业导致资金链断裂，印证\textbf{倒 U 型曲线右端崩塌}。 \\
+\midrule
+\textbf{5. 吉利并购}\newline 沃尔沃十年 & 第 7 章（新兴动因）\newline 第 8 章（跨国并购整合 + 战略联盟） & 动因=后发企业\textbf{抢占高端品牌与核心技术战略资产}；打破“七七定律”密码=“吉利是吉利，沃尔沃是沃尔沃”（\textbf{尊重独立、放权赋能、文化融合、研发协同}），后期借联盟构建新四化生态。 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{附录：考前 10 分钟必背口诀与百搭收尾金句墙}
+% ============================================================
+
+\subsection{全书 10 条压轴秒记口诀}
+\begin{enumerate}
+  \item \textbf{安索夫四要素}：范围定范围，优势作保证，协同来挖潜，向量指方向。
+  \item \textbf{战略三层次}：公司定赛道（做什么业务），业务打赢仗（怎么竞争），职能干细活（怎么落地）。
+  \item \textbf{前向 vs 后向一体化}：顺水流为前向（供方打入本业/本业做零售），逆水流为后向（买方打入本业/本业做原料）。
+  \item \textbf{进退壁垒四象限}：高进低退最理想（高稳利），低进高退最糟糕（低险恶性价格战）。
+  \item \textbf{价值链 5 + 4}：基本“进料 $\to$ 生产 $\to$ 发货 $\to$ 卖货 $\to$ 售后”；支持“基、人、技、采”（别漏采购管理！）。
+  \item \textbf{VRIO 判定}：无V劣势，有V无R均势，VR有I无暂时，VRI有O无未充分，VRIO 全有才持续。
+  \item \textbf{蓝海 ERRC}：剔除、减少以降本；增加、创造开蓝海。
+  \item \textbf{整合性定位破局}：相克分立放权防内耗，相生总部集权促协同。
+  \item \textbf{多元化核心口诀}：赖利-鲁迈特记 \textbf{95\% / 70\%}；M型配对“相关合作、不相关竞争、混合 SBU”；适度多元记\textbf{“鸡蛋、母鸡、篮子”}与\textbf{“协同、效率、风险”}。
+  \item \textbf{国际化战略与组织}：\textbf{多国看区域（分权），全球看产品（集权），跨国用矩阵（双汇报）}。
+\end{enumerate}
+
+\subsection{主观题（简答 / 论述 / 案例）百搭收尾金句}
+\begin{hotbox}{实在不知道怎么结尾？任选 1--2 句抄在最后一段，瞬间提格！}
+\begin{itemize}
+  \item \textbf{【通用万能】}：战略本身没有绝对的“高级”与“低级”之分，制胜关键在于战略定位、目标顾客、价值链能力与组织保障的高度一致（战略配称）。
+  \item \textbf{【谈取舍/聚焦】}：战略的本质在于“取舍”——明确企业不做什么，往往比决定做什么更加重要。
+  \item \textbf{【谈长期 vs 短期】}：企业单纯追求利润最大化会损害未来利益，单纯追求市场占有率最大化则会导致企业没有未来。
+  \item \textbf{【谈组织保障】}：遵循钱德勒“结构跟随战略”命题，唯有建立与战略相协调的组织结构、管控机制与企业文化，战略意图才能真正落地。
+  \item \textbf{【谈动态环境】}：在 VUCA 动态竞争环境下，没有永恒的竞争优势，企业必须保持顾客导向与持续创新，在优势被仿平前主动实现“自灭自新”。
+\end{itemize}
+\end{hotbox}
+
+\vfill
+\begin{center}
+  {\small\color{muted}—— 祝 12 月 5 日《战略管理》期末考试下笔有神、高分必过！ ——}
+\end{center}
+
+\end{document}
