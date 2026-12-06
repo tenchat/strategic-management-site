@@ -2,6 +2,9 @@ import { next } from '@vercel/functions';
 
 const COOKIE_NAME = 'sm_2fa_session';
 const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60; // 7 天
+// 自动开放日期（留空 '' 表示永久需要 2FA；也可通过 Vercel 环境变量 AUTH_UNLOCK_AFTER 覆盖）
+// 格式示例：'2026-12-20'（过了当天即北京时间次日 00:00 自动开放）或 '2026-12-20 18:00'
+const UNLOCK_AFTER = '';
 const TOTP_STEP_SECONDS = 30;
 const TOTP_WINDOW = 1; // 允许 ±30 秒时钟偏差
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -19,6 +22,26 @@ const BLOCKED_PATHS = new Set([
 function isBlockedPath(pathname) {
   const lower = pathname.toLowerCase();
   return BLOCKED_PATHS.has(lower) || lower.startsWith('/.env') || lower.startsWith('/.git');
+}
+
+function parseUnlockTimestamp(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return null;
+
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const ts = Date.parse(`${value}T23:59:59.999+08:00`);
+    return Number.isFinite(ts) ? ts : null;
+  }
+
+  const normalized = value.replace(' ', 'T');
+  const hasTz = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(normalized);
+  const ts = Date.parse(hasTz ? normalized : `${normalized}+08:00`);
+  return Number.isFinite(ts) ? ts : null;
+}
+
+function isUnlockedByDate(rawDate, nowMs = Date.now()) {
+  const unlockTs = parseUnlockTimestamp(rawDate);
+  return unlockTs !== null && nowMs > unlockTs;
 }
 
 // ============ 基础编码与加密工具（纯 Web Crypto API） ============
@@ -456,6 +479,18 @@ export default async function middleware(request) {
 
   if (isBlockedPath(pathname)) {
     return new Response('Not Found', { status: 404 });
+  }
+
+  // 超过自动开放日期后直接放行（无需 2FA）
+  const unlockAfter = (process.env.AUTH_UNLOCK_AFTER || UNLOCK_AFTER || '').trim();
+  if (isUnlockedByDate(unlockAfter)) {
+    if (pathname === '/_auth' || pathname === '/_auth/logout') {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: '/', 'Cache-Control': 'no-store' },
+      });
+    }
+    return next();
   }
 
   const totpSecret = (process.env.TOTP_SECRET || '').trim();
